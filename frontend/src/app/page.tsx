@@ -44,7 +44,7 @@ export default async function Home() {
     return (
       <main className="min-h-screen flex flex-col bg-[#F7F5F0]">
         <Navbar />
-        <div className="flex-grow flex items-center justify-center text-[#76726A] font-serif text-lg">
+        <div className="flex-grow flex items-center justify-center text-[#76726A] font-serif text-lg px-4">
           No edition published yet.
         </div>
         <Footer />
@@ -78,26 +78,26 @@ export default async function Home() {
     <main className="min-h-screen flex flex-col bg-[#F7F5F0] text-[#141413]">
       <Navbar />
 
-      <div className="flex-grow max-w-6xl mx-auto w-full px-5 sm:px-8 pt-8 pb-12">
+      <div className="flex-grow max-w-6xl mx-auto w-full px-4 sm:px-8 pt-4 sm:pt-8 pb-10 sm:pb-12">
         {/* ── Broadsheet Masthead & Dateline Bar ───────────────────────────── */}
-        <header className="mb-10">
-          <div className="border-t-2 border-[#141413] border-b border-[#DDD7CB] py-3 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono uppercase tracking-[0.12em] text-[#5C5850]">
-            <div className="flex items-center gap-3">
+        <header className="mb-6 sm:mb-10">
+          <div className="border-t-2 border-[#141413] border-b border-[#DDD7CB] py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#5C5850]">
+            <div className="flex items-center justify-between sm:justify-start gap-2.5">
               <span className="font-bold text-[#141413]">
                 VOL. {newsletter.publish_date}
               </span>
-              <span className="text-[#C5BEB0]">|</span>
+              <span className="hidden sm:inline text-[#C5BEB0]">|</span>
               <span>{formatPublishDate(newsletter.publish_date)}</span>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center justify-between sm:justify-end gap-3">
               <span>
                 {articles.length} {articles.length === 1 ? "Dispatch" : "Dispatches"} ·{" "}
                 {insights.length} Signals
               </span>
               {prevDate && (
                 <>
-                  <span className="text-[#C5BEB0]">|</span>
+                  <span className="hidden sm:inline text-[#C5BEB0]">|</span>
                   <Link
                     href={`/newsletter/${prevDate}`}
                     className="font-bold text-[#141413] hover:text-[#8B1E24] transition-colors"
@@ -109,12 +109,12 @@ export default async function Home() {
             </div>
           </div>
 
-          {/* Desk Quick-Jump Strip */}
+          {/* Desk Quick-Jump Strip (single horizontal row on mobile) */}
           {articles.length > 0 && (
-            <div className="border-b border-[#DDD7CB] py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#76726A] mr-1">
-                  Today&rsquo;s Desks:
+            <div className="border-b border-[#DDD7CB] py-2.5 flex items-center justify-between gap-3 text-xs">
+              <div className="min-w-0 flex-1 flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap pr-2">
+                <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#76726A] shrink-0">
+                  Desks:
                 </span>
                 {articles.map((art) => {
                   const style = getAudienceStyle(art.audience);
@@ -122,7 +122,7 @@ export default async function Home() {
                     <Link
                       key={art.id}
                       href={`/newsletter/${newsletter.publish_date}/${art.audience.toLowerCase()}`}
-                      className="px-2.5 py-0.5 border border-[#DDD7CB] bg-white text-[#2C2A27] font-semibold hover:border-[#141413] hover:text-[#8B1E24] transition-colors"
+                      className="px-2.5 py-1 border border-[#DDD7CB] bg-white text-[#2C2A27] text-[11px] font-semibold hover:border-[#141413] hover:text-[#8B1E24] transition-colors shrink-0"
                     >
                       {style.label}
                     </Link>
@@ -132,32 +132,31 @@ export default async function Home() {
 
               <Link
                 href={`/newsletter/${newsletter.publish_date}`}
-                className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#8B1E24] hover:underline"
+                className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.08em] text-[#8B1E24] hover:underline shrink-0 whitespace-nowrap"
               >
-                Full Volume Edition →
+                Full Volume →
               </Link>
             </div>
           )}
         </header>
 
         {/* ── Main Broadsheet Front Page Grid ──────────────────────────────── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          {/* Left / Main Editorial Column (8 cols) */}
-          <div className="lg:col-span-8 space-y-10">
-            {lead && leadStyle && (
-              <article className="bg-white border border-[#DDD7CB] border-t-[3px] border-t-[#141413] p-7 sm:p-10">
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#8B1E24]">
-                      Lead Dispatch · {leadStyle.label}
-                    </span>
-                  </div>
-                  <span className="font-mono text-[11px] text-[#76726A]">
+        {/* Mobile order: Lead -> Intelligence Rail -> Desk Dispatches; Desktop: 8-col Left (Lead + Dispatches) | 4-col Right Rail */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 lg:items-start gap-7 lg:gap-10">
+          {/* 1. Lead Dispatch */}
+          {lead && leadStyle && (
+            <div className="lg:col-span-8 lg:col-start-1">
+              <article className="bg-white border border-[#DDD7CB] border-t-[3px] border-t-[#141413] p-5 sm:p-10">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
+                  <span className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#8B1E24]">
+                    Lead Dispatch · {leadStyle.label}
+                  </span>
+                  <span className="font-mono text-[10px] sm:text-[11px] text-[#76726A]">
                     {leadReadMins} MIN READ
                   </span>
                 </div>
 
-                <h1 className="font-serif text-3xl sm:text-[2.65rem] font-bold tracking-[-0.02em] leading-[1.1] text-[#141413] mb-4">
+                <h1 className="font-serif text-[1.72rem] sm:text-[2.65rem] font-bold tracking-[-0.02em] leading-[1.14] sm:leading-[1.1] text-[#141413] mb-3 sm:mb-4 break-words">
                   <Link
                     href={`/newsletter/${newsletter.publish_date}/${lead.audience.toLowerCase()}`}
                     className="hover:text-[#8B1E24] transition-colors"
@@ -167,26 +166,26 @@ export default async function Home() {
                 </h1>
 
                 {lead.themes_used && lead.themes_used.length > 0 && (
-                  <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6B675F] mb-6 pb-5 border-b border-[#EAE4D9]">
+                  <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.06em] text-[#6B675F] mb-5 sm:mb-6 pb-4 sm:pb-5 border-b border-[#EAE4D9] break-words">
                     Coverage: {lead.themes_used.join(" · ")}
                   </p>
                 )}
 
-                <div className="space-y-4 font-serif text-[1.09rem] leading-[1.75] text-[#242320] mb-7">
+                <div className="space-y-4 font-serif text-[1.01rem] sm:text-[1.09rem] leading-[1.7] sm:leading-[1.75] text-[#242320] mb-6 sm:mb-7">
                   {leadParagraphs.slice(0, 2).map((para, i) => (
                     <p key={i}>{para}</p>
                   ))}
                 </div>
 
                 {lead.bullets && lead.bullets.length > 0 && (
-                  <div className="bg-[#FBF9F5] border border-[#E5DFD3] p-5 mb-7">
-                    <p className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#5C5850] mb-3">
+                  <div className="bg-[#FBF9F5] border border-[#E5DFD3] p-4 sm:p-5 mb-6 sm:mb-7">
+                    <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#5C5850] mb-2.5 sm:mb-3">
                       Key Points
                     </p>
-                    <ul className="space-y-2 text-[0.93rem] text-[#2C2A27]">
+                    <ul className="space-y-2 text-[0.9rem] sm:text-[0.93rem] text-[#2C2A27]">
                       {lead.bullets.slice(0, 3).map((b, i) => (
                         <li key={i} className="flex items-start gap-2.5">
-                          <span className="font-mono text-xs text-[#8B1E24] pt-0.5">
+                          <span className="font-mono text-xs text-[#8B1E24] pt-0.5 shrink-0">
                             —
                           </span>
                           <span>{b}</span>
@@ -196,54 +195,28 @@ export default async function Home() {
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#EAE4D9]">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-4 border-t border-[#EAE4D9]">
                   <Link
                     href={`/newsletter/${newsletter.publish_date}/${lead.audience.toLowerCase()}`}
-                    className="inline-flex items-center px-5 py-2.5 bg-[#141413] text-[#F7F5F0] text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#8B1E24] transition-colors"
+                    className="inline-flex items-center justify-center w-full sm:w-auto px-5 py-3 sm:py-2.5 bg-[#141413] text-[#F7F5F0] text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#8B1E24] transition-colors"
                   >
                     Read Full Briefing →
                   </Link>
                   <Link
                     href={`/newsletter/${newsletter.publish_date}`}
-                    className="text-xs font-semibold text-[#5C5850] hover:text-[#141413] transition-colors"
+                    className="text-center sm:text-left text-xs font-semibold text-[#5C5850] hover:text-[#141413] transition-colors"
                   >
                     View all {articles.length} desks in this volume
                   </Link>
                 </div>
               </article>
-            )}
+            </div>
+          )}
 
-            {/* Secondary Dispatches */}
-            {secondary.length > 0 && (
-              <section>
-                <div className="flex items-center justify-between border-t-2 border-[#141413] pt-3 mb-6">
-                  <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#141413]">
-                    Desk Dispatches
-                  </h2>
-                  <span className="font-mono text-[11px] text-[#76726A]">
-                    {secondary.length} ADDITIONAL{" "}
-                    {secondary.length === 1 ? "BRIEFING" : "BRIEFINGS"}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {secondary.map((article) => (
-                    <ArticleCard
-                      key={article.id}
-                      article={article}
-                      dateStr={newsletter.publish_date}
-                    />
-                  ))}
-                </div>
-              </section>
-            )}
-          </div>
-
-          {/* Right Intelligence Rail (4 cols) */}
-          <aside className="lg:col-span-4 lg:border-l lg:border-[#DDD7CB] lg:pl-8 space-y-8">
-            {/* Strategic Signals */}
+          {/* 2. Right Intelligence Rail (appears cleanly below Lead on mobile) */}
+          <aside className="lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-2 lg:border-l lg:border-[#DDD7CB] lg:pl-8 space-y-6 sm:space-y-8">
             {insights.length > 0 && (
-              <section className="bg-white border border-[#DDD7CB] border-t-2 border-t-[#8B1E24] p-6">
+              <section className="bg-white border border-[#DDD7CB] border-t-2 border-t-[#8B1E24] p-5 sm:p-6">
                 <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-[#EAE4D9]">
                   <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#141413]">
                     Strategic Signals
@@ -257,12 +230,12 @@ export default async function Home() {
                   {insights.map((ins, i) => (
                     <li
                       key={ins.id}
-                      className="py-3.5 first:pt-0 last:pb-0 flex items-start gap-3"
+                      className="py-3 sm:py-3.5 first:pt-0 last:pb-0 flex items-start gap-3"
                     >
                       <span className="font-mono text-[11px] font-bold text-[#8B1E24] pt-0.5 shrink-0">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <p className="text-[0.92rem] leading-relaxed text-[#2C2A27]">
+                      <p className="text-[0.9rem] sm:text-[0.92rem] leading-relaxed text-[#2C2A27]">
                         {ins.insight_text}
                       </p>
                     </li>
@@ -271,10 +244,9 @@ export default async function Home() {
               </section>
             )}
 
-            {/* Today's Tracked Entities */}
             {latestTopics.length > 0 && (
-              <section className="bg-[#FBF9F5] border border-[#DDD7CB] p-6">
-                <div className="flex items-center justify-between mb-4 pb-2.5 border-b border-[#E4DFD4]">
+              <section className="bg-[#FBF9F5] border border-[#DDD7CB] p-5 sm:p-6">
+                <div className="flex items-center justify-between mb-3.5 pb-2.5 border-b border-[#E4DFD4]">
                   <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#141413]">
                     In Today&rsquo;s Wire
                   </h2>
@@ -304,8 +276,7 @@ export default async function Home() {
               </section>
             )}
 
-            {/* Editorial Desk Note */}
-            <section className="border border-[#DDD7CB] bg-white p-6 text-xs leading-relaxed text-[#5C5850]">
+            <section className="border border-[#DDD7CB] bg-white p-5 sm:p-6 text-xs leading-relaxed text-[#5C5850]">
               <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#141413] mb-2">
                 Editorial Gate
               </h2>
@@ -327,12 +298,37 @@ export default async function Home() {
               )}
             </section>
           </aside>
+
+          {/* 3. Desk Dispatches */}
+          {secondary.length > 0 && (
+            <section className="lg:col-span-8 lg:col-start-1">
+              <div className="flex items-center justify-between border-t-2 border-[#141413] pt-3 mb-5 sm:mb-6">
+                <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#141413]">
+                  Desk Dispatches
+                </h2>
+                <span className="font-mono text-[10px] sm:text-[11px] text-[#76726A]">
+                  {secondary.length}{" "}
+                  {secondary.length === 1 ? "BRIEFING" : "BRIEFINGS"}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                {secondary.map((article) => (
+                  <ArticleCard
+                    key={article.id}
+                    article={article}
+                    dateStr={newsletter.publish_date}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
         </div>
 
         {/* ── Bottom Recent Editions Ledger ─────────────────────────────────── */}
         {priorEditions.length > 0 && (
-          <section className="mt-14 border-t-2 border-[#141413] pt-5">
-            <div className="flex items-center justify-between mb-5">
+          <section className="mt-10 sm:mt-14 border-t-2 border-[#141413] pt-4 sm:pt-5">
+            <div className="flex items-center justify-between mb-4 sm:mb-5">
               <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#141413]">
                 Recent Editions
               </h2>
@@ -351,17 +347,17 @@ export default async function Home() {
                   <Link
                     key={ed.id}
                     href={`/newsletter/${ed.publish_date}`}
-                    className="bg-white border border-[#DDD7CB] p-5 hover:border-[#141413] transition-colors flex flex-col justify-between"
+                    className="bg-white border border-[#DDD7CB] p-4 sm:p-5 hover:border-[#141413] transition-colors flex flex-col justify-between"
                   >
                     <div>
-                      <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#76726A] mb-2">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#76726A] mb-1.5 sm:mb-2">
                         {ed.publish_date} · {ed.articles.length} desks
                       </p>
-                      <h3 className="font-serif text-lg font-bold leading-snug text-[#141413] hover:text-[#8B1E24] line-clamp-2">
+                      <h3 className="font-serif text-base sm:text-lg font-bold leading-snug text-[#141413] line-clamp-2">
                         {topTitle}
                       </h3>
                     </div>
-                    <span className="mt-4 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#8B1E24]">
+                    <span className="mt-3 sm:mt-4 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#8B1E24]">
                       Open Edition →
                     </span>
                   </Link>

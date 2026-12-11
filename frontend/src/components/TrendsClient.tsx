@@ -19,11 +19,11 @@ import {
 } from "@/lib/queries";
 
 const CHART_COLORS = [
-  { stroke: "#6366f1", fill: "rgba(99,102,241,0.12)" },
-  { stroke: "#f43f5e", fill: "rgba(244,63,94,0.12)" },
-  { stroke: "#10b981", fill: "rgba(16,185,129,0.12)" },
-  { stroke: "#f59e0b", fill: "rgba(245,158,11,0.12)" },
-  { stroke: "#8b5cf6", fill: "rgba(139,92,246,0.12)" },
+  { stroke: "#8B1E24", fill: "rgba(139,30,36,0.12)" },
+  { stroke: "#1E3A5F", fill: "rgba(30,58,95,0.12)" },
+  { stroke: "#1F4D3A", fill: "rgba(31,77,58,0.12)" },
+  { stroke: "#9A6700", fill: "rgba(154,103,0,0.12)" },
+  { stroke: "#4A3B69", fill: "rgba(74,59,105,0.12)" },
 ];
 
 type TimeframeOption = { label: string; days: number };
@@ -34,7 +34,7 @@ const TIMEFRAMES: TimeframeOption[] = [
   { label: "All Time", days: 0 },
 ];
 
-function useCountUp(target: number, duration = 700) {
+function useCountUp(target: number, duration = 600) {
   const [value, setValue] = useState(target);
   const rafRef = useRef<number>(0);
 
@@ -74,9 +74,9 @@ function HotTopicCard({
   const isFirst = rank === 0;
 
   const trendConfig = {
-    rising: { icon: "↑", color: "text-emerald-700", bg: "bg-emerald-50", label: "Rising" },
-    declining: { icon: "↓", color: "text-rose-600", bg: "bg-rose-50", label: "Declining" },
-    stable: { icon: "→", color: "text-gray-600", bg: "bg-gray-100", label: "Stable" },
+    rising: { icon: "↑", color: "text-[#1F4D3A]", bg: "bg-[#EDF4F0]", label: "Rising" },
+    declining: { icon: "↓", color: "text-[#8B1E24]", bg: "bg-[#F9EFEF]", label: "Declining" },
+    stable: { icon: "→", color: "text-[#5C5850]", bg: "bg-[#F1EDE4]", label: "Stable" },
   };
   const t = trendConfig[topic.trend];
 
@@ -85,33 +85,26 @@ function HotTopicCard({
       type="button"
       onClick={() => onToggle(topic.topic)}
       className={`
-        text-left relative bg-white rounded-2xl border transition-all duration-300
-        hover:shadow-[0_18px_40px_-12px_rgba(0,0,0,0.12)] hover:-translate-y-1
+        text-left relative bg-white border transition-colors min-w-0
+        ${isFirst ? "col-span-2 lg:col-span-1 border-t-[3px] border-t-[#8B1E24]" : ""}
         ${
           selected
-            ? "border-indigo-500 ring-2 ring-indigo-500/20 shadow-md"
-            : isFirst
-            ? "border-indigo-200 shadow-md"
-            : "border-gray-200 shadow-sm"
+            ? "border-[#141413] ring-1 ring-[#141413]"
+            : "border-[#DDD7CB] hover:border-[#9E9689]"
         }
       `}
     >
-      <div className="p-5">
-        <div className="flex items-start justify-between mb-3">
+      <div className="p-4 sm:p-5">
+        <div className="flex items-center justify-between gap-2 mb-2.5 sm:mb-3">
           <span
-            className={`
-              inline-flex items-center justify-center w-8 h-8 rounded-lg text-sm font-black
-              ${
-                isFirst
-                  ? "bg-gradient-to-br from-indigo-600 to-rose-500 text-white shadow-sm"
-                  : "bg-gray-100 text-gray-500"
-              }
-            `}
+            className={`inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 font-mono text-xs font-bold ${
+              isFirst ? "bg-[#8B1E24] text-white" : "bg-[#F1EDE4] text-[#4A4843]"
+            }`}
           >
-            {rank + 1}
+            {String(rank + 1).padStart(2, "0")}
           </span>
           <span
-            className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold ${t.bg} ${t.color}`}
+            className={`inline-flex items-center px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-bold ${t.bg} ${t.color}`}
           >
             <span className="mr-1">{t.icon}</span>
             {topic.previousWindowMentions > 0 && topic.percentChange !== 0
@@ -120,19 +113,23 @@ function HotTopicCard({
           </span>
         </div>
 
-        <h3 className="font-extrabold tracking-tight text-lg text-gray-900 mb-2 truncate">
+        <h3 className="font-serif font-bold tracking-tight text-base sm:text-lg text-[#141413] mb-1.5 truncate">
           {topic.topic}
         </h3>
 
-        <div className="flex items-baseline space-x-2">
-          <span className="text-3xl font-black text-gray-900 tabular-nums">{count}</span>
-          <span className="text-xs text-gray-400 font-semibold">{windowLabel}</span>
+        <div className="flex items-baseline gap-1.5">
+          <span className="text-2xl sm:text-3xl font-bold text-[#141413] tabular-nums">
+            {count}
+          </span>
+          <span className="font-mono text-[10px] text-[#76726A] truncate">
+            {windowLabel}
+          </span>
         </div>
 
-        <div className="mt-3 pt-3 border-t border-gray-100 flex items-center justify-between text-[11px] font-semibold text-gray-400">
-          <span>{topic.activeDays} active days</span>
-          <span className={selected ? "text-indigo-600" : ""}>
-            {selected ? "In chart ✓" : "Click to plot"}
+        <div className="mt-3 pt-2.5 border-t border-[#EFEAE0] flex items-center justify-between font-mono text-[10px] text-[#76726A]">
+          <span>{topic.activeDays}d active</span>
+          <span className={selected ? "text-[#8B1E24] font-bold" : ""}>
+            {selected ? "Plotted ✓" : "Plot"}
           </span>
         </div>
       </div>
@@ -159,29 +156,21 @@ function CustomTooltip({
   }
 
   return (
-    <div className="bg-white/95 backdrop-blur-sm border border-gray-200 rounded-xl shadow-xl px-4 py-3 text-sm">
-      <p className="font-bold text-gray-900 mb-2">{formattedLabel}</p>
+    <div className="bg-white border border-[#141413] shadow-sm px-3.5 py-2.5 text-xs">
+      <p className="font-mono font-bold text-[#141413] mb-1.5">{formattedLabel}</p>
       <div className="space-y-1">
         {payload.map((entry, i) => (
           <div key={i} className="flex items-center space-x-2">
             <span
-              className="w-2.5 h-2.5 rounded-full"
+              className="w-2 h-2 rounded-full"
               style={{ backgroundColor: entry.color }}
             />
-            <span className="text-gray-600">{entry.name}:</span>
-            <span className="font-bold text-gray-900">{entry.value}</span>
+            <span className="text-[#5C5850]">{entry.name}:</span>
+            <span className="font-bold text-[#141413]">{entry.value}</span>
           </div>
         ))}
       </div>
     </div>
-  );
-}
-
-function SparkleIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 2L13.09 8.26L18 6L14.74 10.91L21 12L14.74 13.09L18 18L13.09 15.74L12 22L10.91 15.74L6 18L9.26 13.09L3 12L9.26 10.91L6 6L10.91 8.26L12 2Z" />
-    </svg>
   );
 }
 
@@ -259,13 +248,13 @@ export default function TrendsClient({ rows }: { rows: TrendRow[] }) {
       .slice(0, 30);
   }, [hotTopics, searchQuery, windowDays]);
 
-  const windowLabel = windowDays === 0 ? "all-time mentions" : `mentions (${windowDays}d)`;
+  const windowLabel = windowDays === 0 ? "all-time" : `${windowDays}d`;
 
   if (rows.length === 0) {
     return (
-      <div className="flex-grow max-w-5xl mx-auto w-full px-6 py-32 text-center">
-        <h2 className="text-2xl font-extrabold text-gray-900 mb-2">No trend data yet</h2>
-        <p className="text-gray-500">
+      <div className="flex-grow max-w-6xl mx-auto w-full px-4 sm:px-8 py-24 text-center">
+        <h2 className="font-serif text-2xl font-bold text-[#141413] mb-2">No trend data yet</h2>
+        <p className="text-[#76726A]">
           Trend analytics will appear once the pipeline collects signal records.
         </p>
       </div>
@@ -274,38 +263,32 @@ export default function TrendsClient({ rows }: { rows: TrendRow[] }) {
 
   return (
     <>
-      {/* Dark Gradient Hero */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-gray-900 via-slate-900 to-gray-900 py-16 sm:py-20 px-6">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-rose-500/10 rounded-full blur-3xl" />
-
-        <div className="relative max-w-5xl mx-auto text-center">
-          <div className="inline-flex items-center px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 text-indigo-300 text-xs font-bold tracking-widest uppercase mb-5">
-            <SparkleIcon className="w-3.5 h-3.5 mr-2" />
-            {datasetMeta.totalDays} Editions Tracked · {datasetMeta.firstDate} → {datasetMeta.latestDate}
+      {/* Editorial Dark Masthead Banner */}
+      <div className="bg-[#141413] text-[#F7F5F0] border-b-2 border-[#8B1E24] py-10 sm:py-16 px-4 sm:px-8">
+        <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.14em] text-[#C8BFAF] mb-2.5">
+              {datasetMeta.totalDays} Editions Tracked · {datasetMeta.firstDate} → {datasetMeta.latestDate}
+            </p>
+            <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white mb-2">
+              Market &amp; Entity Trends
+            </h1>
+            <p className="text-sm sm:text-base text-[#B5AFA4] max-w-xl leading-relaxed">
+              Canonical entity velocity across daily briefings. Tap any topic to plot and compare
+              momentum.
+            </p>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight text-white mb-4">
-            Trend{" "}
-            <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-rose-400 bg-clip-text text-transparent">
-              Dashboard
-            </span>
-          </h1>
-          <p className="text-base sm:text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed mb-8">
-            Canonical entity velocity across every daily briefing. Click any topic to compare
-            momentum over time.
-          </p>
 
-          {/* Timeframe Selector */}
-          <div className="inline-flex items-center p-1 rounded-full bg-white/10 border border-white/10 backdrop-blur-sm">
+          <div className="inline-flex self-start md:self-auto items-center p-1 bg-[#22211F] border border-[#383632]">
             {TIMEFRAMES.map((tf) => (
               <button
                 key={tf.label}
                 type="button"
                 onClick={() => setWindowDays(tf.days)}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all ${
+                className={`px-3 sm:px-4 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] transition-colors ${
                   windowDays === tf.days
-                    ? "bg-white text-gray-900 shadow-sm"
-                    : "text-gray-300 hover:text-white"
+                    ? "bg-[#F7F5F0] text-[#141413]"
+                    : "text-[#B5AFA4] hover:text-white"
                 }`}
               >
                 {tf.label}
@@ -316,30 +299,30 @@ export default function TrendsClient({ rows }: { rows: TrendRow[] }) {
       </div>
 
       {/* Main Content */}
-      <div className="flex-grow max-w-5xl mx-auto w-full px-6 py-14 space-y-16">
+      <div className="flex-grow max-w-6xl mx-auto w-full px-4 sm:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
         {/* Section 1: Hot Topics */}
         <section>
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#141413] pt-3 mb-5 sm:mb-6">
             <div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-gray-900">
-                What&rsquo;s Hot Right Now
+              <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#141413]">
+                Leading Topics ({windowDays === 0 ? "All Time" : `Last ${windowDays} Days`})
               </h2>
-              <p className="text-sm text-gray-500 mt-0.5">
-                Top topics in the {windowDays === 0 ? "entire archive" : `last ${windowDays} days`} (up to {datasetMeta.latestDate})
+              <p className="text-xs sm:text-sm text-[#6B675F] mt-0.5">
+                Through {datasetMeta.latestDate} · tap cards to spotlight in chart
               </p>
             </div>
             {selectedTopics && (
               <button
                 type="button"
                 onClick={() => setSelectedTopics(null)}
-                className="text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-3 py-1.5 rounded-full"
+                className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#8B1E24] bg-white border border-[#DDD7CB] px-3 py-1"
               >
-                Reset chart to Top 5
+                Reset to Top 5
               </button>
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
             {hotTopics.slice(0, 5).map((topic, i) => (
               <HotTopicCard
                 key={topic.topic}
@@ -355,36 +338,36 @@ export default function TrendsClient({ rows }: { rows: TrendRow[] }) {
 
         {/* Section 2: Trend Timeline */}
         <section>
-          <div className="mb-6">
-            <h2 className="text-2xl font-extrabold tracking-tight text-gray-900">
-              Trend Timeline
+          <div className="border-t-2 border-[#141413] pt-3 mb-5">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#141413]">
+              Mention Velocity Timeline
             </h2>
-            <p className="text-sm text-gray-500 mt-0.5">
-              Daily mention volume for selected topics — click topics above or below to swap lines (max 5)
+            <p className="text-xs sm:text-sm text-[#6B675F] mt-0.5">
+              Daily volume for selected entities (max 5 lines)
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 sm:p-8">
-            <div className="flex flex-wrap gap-3 mb-6">
+          <div className="bg-white border border-[#DDD7CB] p-4 sm:p-7">
+            <div className="flex flex-wrap gap-2 mb-5">
               {activeTopics.map((topic, i) => (
                 <button
                   key={topic}
                   type="button"
                   onClick={() => toggleTopic(topic)}
-                  className="inline-flex items-center space-x-2 px-3 py-1 rounded-full border border-gray-200 bg-gray-50 hover:bg-gray-100 transition-colors"
+                  className="inline-flex items-center space-x-2 px-2.5 py-1 border border-[#DDD7CB] bg-[#FBF9F5] hover:border-[#141413] transition-colors"
                 >
                   <span
-                    className="w-2.5 h-2.5 rounded-full"
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
                     style={{ backgroundColor: CHART_COLORS[i % CHART_COLORS.length].stroke }}
                   />
-                  <span className="text-xs font-bold text-gray-700">{topic}</span>
+                  <span className="text-xs font-semibold text-[#141413]">{topic}</span>
                 </button>
               ))}
             </div>
 
-            <div className="w-full h-80 sm:h-96">
+            <div className="w-full h-64 sm:h-96">
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={chartData} margin={{ top: 5, right: 10, left: -10, bottom: 5 }}>
+                <AreaChart data={chartData} margin={{ top: 5, right: 6, left: -6, bottom: 5 }}>
                   <defs>
                     {activeTopics.map((topic, i) => (
                       <linearGradient key={topic} id={`gradient-${i}`} x1="0" y1="0" x2="0" y2="1">
@@ -401,12 +384,13 @@ export default function TrendsClient({ rows }: { rows: TrendRow[] }) {
                       </linearGradient>
                     ))}
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#EFEAE0" vertical={false} />
                   <XAxis
                     dataKey="date"
-                    tick={{ fill: "#9ca3af", fontSize: 12, fontWeight: 500 }}
+                    minTickGap={28}
+                    tick={{ fill: "#76726A", fontSize: 11, fontWeight: 500 }}
                     tickLine={false}
-                    axisLine={{ stroke: "#e5e7eb" }}
+                    axisLine={{ stroke: "#DDD7CB" }}
                     tickFormatter={(val) => {
                       try {
                         return format(parseISO(val), "MMM d");
@@ -415,19 +399,24 @@ export default function TrendsClient({ rows }: { rows: TrendRow[] }) {
                       }
                     }}
                   />
-                  <YAxis tick={{ fill: "#9ca3af", fontSize: 12, fontWeight: 500 }} tickLine={false} axisLine={false} />
-                  <Tooltip content={<CustomTooltip />} cursor={{ stroke: "#e5e7eb", strokeWidth: 1 }} />
+                  <YAxis
+                    width={36}
+                    tick={{ fill: "#76726A", fontSize: 11, fontWeight: 500 }}
+                    tickLine={false}
+                    axisLine={false}
+                  />
+                  <Tooltip content={<CustomTooltip />} cursor={{ stroke: "#DDD7CB", strokeWidth: 1 }} />
                   {activeTopics.map((topic, i) => (
                     <Area
                       key={topic}
                       type="monotone"
                       dataKey={topic}
                       stroke={CHART_COLORS[i % CHART_COLORS.length].stroke}
-                      strokeWidth={2.5}
+                      strokeWidth={2.2}
                       fill={`url(#gradient-${i})`}
                       dot={false}
                       activeDot={{
-                        r: 5,
+                        r: 4,
                         strokeWidth: 2,
                         fill: "#fff",
                         stroke: CHART_COLORS[i % CHART_COLORS.length].stroke,
@@ -442,49 +431,45 @@ export default function TrendsClient({ rows }: { rows: TrendRow[] }) {
 
         {/* Section 3: Emerging & Breakout Signals */}
         <section>
-          <div className="mb-6">
-            <h2 className="text-2xl font-extrabold tracking-tight text-gray-900">
+          <div className="border-t-2 border-[#141413] pt-3 mb-5">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#141413]">
               Breakout &amp; Emerging Signals
             </h2>
-            <p className="text-sm text-gray-500 mt-0.5">
-              Newly introduced entities (last 14 days) and topics with sharp upward momentum
+            <p className="text-xs sm:text-sm text-[#6B675F] mt-0.5">
+              Newly appearing entities (14d) or sharp week-over-week acceleration
             </p>
           </div>
 
           {emergingSignals.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-10 text-center text-gray-500 text-sm font-medium">
+            <div className="bg-white border border-[#DDD7CB] p-8 text-center text-[#76726A] text-sm font-medium">
               No newly introduced or spiking signals in the selected window.
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
               {emergingSignals.map((sig) => (
                 <button
                   key={sig.topic}
                   type="button"
                   onClick={() => toggleTopic(sig.topic)}
-                  className="text-left bg-white rounded-2xl border border-gray-200 shadow-sm p-6 hover:border-indigo-300 hover:shadow-md transition-all"
+                  className="text-left bg-white border border-[#DDD7CB] p-5 hover:border-[#141413] transition-colors"
                 >
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center justify-between mb-2.5">
                     <span
-                      className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold tracking-wide ${
+                      className={`px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] ${
                         sig.kind === "new"
-                          ? "bg-amber-50 text-amber-700"
-                          : "bg-emerald-50 text-emerald-700"
+                          ? "bg-[#F7F2EC] text-[#6B4423] border border-[#E4D8CA]"
+                          : "bg-[#EDF4F0] text-[#1F4D3A] border border-[#CFE0D6]"
                       }`}
                     >
-                      <SparkleIcon className="w-3 h-3 mr-1.5" />
                       {sig.kind === "new" ? "NEW" : "SURGING"}
                     </span>
-                    <span className="text-xs text-gray-400 font-medium">
-                      Latest: {sig.latestDate}
-                    </span>
+                    <span className="font-mono text-[11px] text-[#76726A]">{sig.latestDate}</span>
                   </div>
-                  <h3 className="text-lg font-extrabold text-gray-900 tracking-tight mb-1">
+                  <h3 className="font-serif text-lg font-bold text-[#141413] tracking-tight mb-1">
                     {sig.topic}
                   </h3>
-                  <p className="text-sm text-gray-500">
-                    <span className="font-bold text-gray-800">{sig.mentions}</span> mentions in
-                    window
+                  <p className="text-xs sm:text-sm text-[#5C5850]">
+                    <span className="font-bold text-[#141413]">{sig.mentions}</span> mentions
                     {sig.kind === "surging" && sig.percentChange > 0
                       ? ` (+${sig.percentChange.toFixed(0)}%)`
                       : ` · first seen ${sig.firstSeenDate}`}
@@ -497,54 +482,58 @@ export default function TrendsClient({ rows }: { rows: TrendRow[] }) {
 
         {/* Section 4: Searchable Topic Directory */}
         <section>
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 border-t-2 border-[#141413] pt-3 mb-5">
             <div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-gray-900">
-                Tracked Topics Directory
+              <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#141413]">
+                Tracked Topics Directory ({hotTopics.length})
               </h2>
-              <p className="text-sm text-gray-500 mt-0.5">
-                {hotTopics.length} canonical topics tracked across the archive
+              <p className="text-xs sm:text-sm text-[#6B675F] mt-0.5">
+                Canonical entity mention ledger
               </p>
             </div>
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter topics (e.g. Anthropic, MCP, DeepSeek)..."
-              className="w-full sm:w-72 rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-indigo-500 focus:outline-none"
+              placeholder="Filter topics..."
+              className="w-full sm:w-64 border border-[#DDD7CB] bg-white px-3.5 py-2 text-sm text-[#141413] placeholder:text-[#8A857C] focus:border-[#141413] focus:outline-none"
             />
           </div>
 
-          <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm">
+          <div className="bg-white border border-[#DDD7CB] overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-gray-200 text-xs uppercase tracking-wider text-gray-400 bg-gray-50/70">
-                  <th className="py-3.5 px-5 font-bold">Topic</th>
-                  <th className="py-3.5 px-4 font-bold">Window</th>
-                  <th className="py-3.5 px-4 font-bold">All-Time</th>
-                  <th className="py-3.5 px-4 font-bold">Momentum</th>
-                  <th className="py-3.5 px-4 font-bold">Last Seen</th>
-                  <th className="py-3.5 px-5 font-bold text-right">Chart</th>
+                <tr className="border-b border-[#DDD7CB] font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.08em] text-[#5C5850] bg-[#FBF9F5]">
+                  <th className="py-3 px-3.5 sm:px-5 font-bold">Topic</th>
+                  <th className="py-3 px-2.5 sm:px-4 font-bold">Window</th>
+                  <th className="hidden sm:table-cell py-3 px-4 font-bold">All-Time</th>
+                  <th className="py-3 px-2.5 sm:px-4 font-bold">Momentum</th>
+                  <th className="hidden md:table-cell py-3 px-4 font-bold">Last Seen</th>
+                  <th className="py-3 px-3.5 sm:px-5 font-bold text-right">Chart</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-[#EFEAE0]">
                 {filteredTableTopics.map((t) => {
                   const inChart = activeTopics.includes(t.topic);
                   return (
-                    <tr key={t.topic} className="hover:bg-gray-50/60">
-                      <td className="py-3 px-5 font-bold text-gray-900">{t.topic}</td>
-                      <td className="py-3 px-4 tabular-nums font-semibold text-gray-800">
+                    <tr key={t.topic} className="hover:bg-[#FBF9F5]">
+                      <td className="py-2.5 sm:py-3 px-3.5 sm:px-5 font-semibold text-[#141413]">
+                        {t.topic}
+                      </td>
+                      <td className="py-2.5 sm:py-3 px-2.5 sm:px-4 tabular-nums font-bold text-[#141413]">
                         {t.currentWindowMentions}
                       </td>
-                      <td className="py-3 px-4 tabular-nums text-gray-500">{t.totalMentions}</td>
-                      <td className="py-3 px-4">
+                      <td className="hidden sm:table-cell py-3 px-4 tabular-nums text-[#6B675F]">
+                        {t.totalMentions}
+                      </td>
+                      <td className="py-2.5 sm:py-3 px-2.5 sm:px-4">
                         <span
-                          className={`inline-flex px-2 py-0.5 rounded-full text-xs font-bold ${
+                          className={`inline-flex px-2 py-0.5 font-mono text-[10px] sm:text-[11px] font-bold ${
                             t.trend === "rising"
-                              ? "bg-emerald-50 text-emerald-700"
+                              ? "bg-[#EDF4F0] text-[#1F4D3A]"
                               : t.trend === "declining"
-                              ? "bg-rose-50 text-rose-600"
-                              : "bg-gray-100 text-gray-600"
+                              ? "bg-[#F9EFEF] text-[#8B1E24]"
+                              : "bg-[#F1EDE4] text-[#5C5850]"
                           }`}
                         >
                           {t.trend === "rising"
@@ -554,18 +543,20 @@ export default function TrendsClient({ rows }: { rows: TrendRow[] }) {
                             : "→ Stable"}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-gray-500 tabular-nums">{t.latestDate}</td>
-                      <td className="py-3 px-5 text-right">
+                      <td className="hidden md:table-cell py-3 px-4 font-mono text-xs text-[#6B675F] tabular-nums">
+                        {t.latestDate}
+                      </td>
+                      <td className="py-2.5 sm:py-3 px-3.5 sm:px-5 text-right">
                         <button
                           type="button"
                           onClick={() => toggleTopic(t.topic)}
-                          className={`text-xs font-bold px-3 py-1 rounded-full transition-colors ${
+                          className={`font-mono text-[10px] sm:text-[11px] font-bold px-2.5 py-1 transition-colors ${
                             inChart
-                              ? "bg-indigo-600 text-white"
-                              : "bg-gray-100 text-gray-600 hover:bg-indigo-50 hover:text-indigo-600"
+                              ? "bg-[#141413] text-white"
+                              : "bg-[#F1EDE4] text-[#4A4843] hover:bg-[#8B1E24] hover:text-white"
                           }`}
                         >
-                          {inChart ? "Plotted" : "Compare"}
+                          {inChart ? "Plotted" : "Plot"}
                         </button>
                       </td>
                     </tr>

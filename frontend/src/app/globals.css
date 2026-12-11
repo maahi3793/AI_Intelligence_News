@@ -13,7 +13,9 @@
   --color-border: #DDD7CB;
 }
 
+html,
 body {
+  overflow-x: clip;
   background-color: var(--color-background);
   color: var(--color-text-primary);
   font-family: var(--font-sans);
@@ -24,11 +26,30 @@ body {
 .article-drop-cap > p:first-of-type::first-letter {
   float: left;
   font-family: var(--font-serif);
-  font-size: 4.1em;
-  line-height: 0.82;
-  padding-top: 5px;
-  padding-right: 10px;
-  padding-left: 2px;
+  font-size: 3.1em;
+  line-height: 0.86;
+  padding-top: 3px;
+  padding-right: 8px;
+  padding-left: 1px;
   font-weight: 700;
   color: var(--color-accent);
+}
+
+@media (min-width: 640px) {
+  .article-drop-cap > p:first-of-type::first-letter {
+    font-size: 4.1em;
+    line-height: 0.82;
+    padding-top: 5px;
+    padding-right: 10px;
+    padding-left: 2px;
+  }
+}
+
+/* Hide scrollbar on horizontal mobile quick-jump strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
