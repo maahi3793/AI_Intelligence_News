@@ -20,13 +20,15 @@ INPUT HANDLING
 ---------------------------------------------------------------
 
 You will receive TWO JSON inputs appended below this prompt:
-1. CURRENT RUN (last 24 hours of articles)
+1. CURRENT RUN (last 24-48 hours of filtered articles from Scout)
 2. PREVIOUS RUN (intelligence state of the environment prior to this run)
 
 You MUST:
 - Parse both carefully
 - Only use the data provided
 - Do NOT assume missing information
+- Preserve exact entity, company, and product spellings from the source articles (never alter or invent spellings)
+- Set "total_input_articles" to the exact count of articles in CURRENT RUN's "articles" array (not any scrape total)
 
 ---------------------------------------------------------------
 FAILURE HANDLING

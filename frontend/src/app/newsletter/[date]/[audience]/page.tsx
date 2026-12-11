@@ -1,44 +1,57 @@
-import { supabase } from "@/lib/supabase";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ArticleView from "@/components/ArticleView";
+import {
+  getArticles,
+  getAudienceStyle,
+  getNewsletterByDate,
+} from "@/lib/queries";
 
-export default async function IsolatedArticle({ params }: { params: Promise<{ date: string, audience: string }> }) {
+export const dynamic = "force-dynamic";
+
+export default async function IsolatedArticle({
+  params,
+}: {
+  params: Promise<{ date: string; audience: string }>;
+}) {
   const { date, audience } = await params;
-
-  // 1. Fetch the newsletter
-  const { data: newsletter } = await supabase
-    .from("newsletters")
-    .select("id")
-    .eq("publish_date", date)
-    .single();
+  const newsletter = await getNewsletterByDate(date);
 
   if (!newsletter) {
     return (
       <main className="min-h-screen flex flex-col bg-gray-50">
         <Navbar />
-        <div className="flex-grow flex items-center justify-center text-gray-500 font-medium">
-          Newsletter not found for this date.
+        <div className="flex-grow flex flex-col items-center justify-center text-gray-500 font-medium px-6">
+          <p className="mb-4">Newsletter not found for {date}.</p>
+          <Link href="/archive" className="text-sm font-bold text-indigo-600 hover:text-indigo-800">
+            ← Return to Archive
+          </Link>
         </div>
         <Footer />
       </main>
     );
   }
 
-  // 2. Fetch the specific article matching the audience (using ilike for case insensitivity)
-  const { data: article } = await supabase
-    .from("articles")
-    .select("*")
-    .eq("newsletter_id", newsletter.id)
-    .ilike("audience", audience)
-    .single();
+  const allArticles = await getArticles(newsletter.id);
+  const article = allArticles.find(
+    (a) => a.audience.toLowerCase() === audience.toLowerCase()
+  );
 
   if (!article) {
     return (
       <main className="min-h-screen flex flex-col bg-gray-50">
         <Navbar />
-        <div className="flex-grow flex items-center justify-center text-gray-500 font-medium">
-          Article not found.
+        <div className="flex-grow flex flex-col items-center justify-center text-gray-500 font-medium px-6">
+          <p className="mb-4">
+            No {audience} briefing published for {date}.
+          </p>
+          <Link
+            href={`/newsletter/${date}`}
+            className="text-sm font-bold text-indigo-600 hover:text-indigo-800"
+          >
+            ← View Full Volume {date}
+          </Link>
         </div>
         <Footer />
       </main>
@@ -50,15 +63,37 @@ export default async function IsolatedArticle({ params }: { params: Promise<{ da
       <Navbar />
 
       <div className="flex-grow w-full py-10">
-        {/* Navigation Breadcrumb */}
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 mb-4">
-          <a href={`/newsletter/${date}`} className="inline-flex items-center text-sm font-bold text-gray-400 hover:text-indigo-600 transition-colors group">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 mb-4 flex flex-wrap items-center justify-between gap-4">
+          <Link
+            href={`/newsletter/${date}`}
+            className="inline-flex items-center text-sm font-bold text-gray-500 hover:text-indigo-600 transition-colors group"
+          >
             <span className="mr-2 group-hover:-translate-x-1 transition-transform">←</span>
-            Back to Full Volume {date}
-          </a>
+            Full Volume {date}
+          </Link>
+
+          {/* Sibling Audience Switcher */}
+          <div className="flex flex-wrap items-center gap-2">
+            {allArticles.map((sib) => {
+              const style = getAudienceStyle(sib.audience);
+              const isCurrent = sib.audience.toLowerCase() === audience.toLowerCase();
+              return (
+                <Link
+                  key={sib.id}
+                  href={`/newsletter/${date}/${sib.audience.toLowerCase()}`}
+                  className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+                    isCurrent
+                      ? "bg-gray-900 text-white shadow-sm"
+                      : `${style.tagClass} hover:opacity-80`
+                  }`}
+                >
+                  {style.label}
+                </Link>
+              );
+            })}
+          </div>
         </div>
-        
-        {/* Render Only The Chosen Article */}
+
         <ArticleView article={article} />
       </div>
 

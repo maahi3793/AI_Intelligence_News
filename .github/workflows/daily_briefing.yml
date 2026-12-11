@@ -2,8 +2,8 @@ name: AI News Daily Intel Pipeline
 
 on:
   schedule:
-    # 01:00 UTC = 18:00 PDT / 17:00 PST (End of US business day)
-    - cron: '0 1 * * *'
+    # 10:00 UTC = 02:00 PST / 03:00 PDT — prevents GitHub Actions cron jitter from crossing Pacific midnight
+    - cron: '0 10 * * *'
   workflow_dispatch: # Allows manual trigger from the Actions tab
 
 jobs:
@@ -19,12 +19,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-          
+          cache: 'pip'
+
       - name: Install Architecture Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install feedparser supabase google-generativeai requests
-          
+          pip install -r requirements.txt
+
       - name: Reconstruct Secure Config
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -32,7 +33,7 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
           NEWS_API_KEY: ${{ secrets.NEWS_API_KEY }}
         run: |
-          # The system config.py is regenerated natively via GH Secrets preventing public exposure.
+          # Regenerate config.py natively via GH Secrets to avoid exposing secrets in git.
           echo "GEMINI_API_KEY = '${GEMINI_API_KEY}'" > config.py
           echo "MODEL_NAME = 'gemini-2.5-flash'" >> config.py
           echo "SUPABASE_URL = '${SUPABASE_URL}'" >> config.py
@@ -41,14 +42,14 @@ jobs:
 
       - name: Execute Autonomous Multi-Agent Pipeline
         run: |
-          # Runs Scout -> Analyst -> Writer -> Publisher exactly like local execution.
           python main.py
 
       - name: Commit Intelligence State to Repository
         run: |
-          # Preserves the AI's Temporal Memory (insights.json) for tomorrow's run.
+          # Preserves Temporal Memory (insights.json, seen_urls.json) for future runs.
           git config --global user.name "AI Pipeline Automation"
           git config --global user.email "actions@github.com"
           git add data/processed/
           git commit -m "Automated Intelligence Snapshot [$(date +'%Y-%m-%d')]" || echo "No changes to commit"
+          git pull --rebase origin main || true
           git push

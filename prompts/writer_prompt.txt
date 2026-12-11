@@ -51,8 +51,9 @@ Your writing MUST follow these rules:
 1. NO GENERIC OPENINGS
    ❌ "The AI landscape is evolving"
    ❌ "Artificial intelligence is transforming industries"
+   ❌ Copying a theme's "description" sentence word-for-word as the opening line
 
-   ✅ Start with a sharp, concrete hook
+   ✅ Start with a sharp, concrete, original hook tailored to that audience
    Examples:
    - "Training LLMs is brutally expensive — and that’s finally changing."
    - "AI companies just found a new way to charge power users more."
@@ -76,10 +77,10 @@ Your writing MUST follow these rules:
    "KEY TAKEAWAY:". These signal templated writing.
    Instead, integrate the so-what into the final paragraph naturally.
    The reader should feel the implication — not be told to notice it.
+   Also NEVER copy example phrasing from this prompt verbatim.
 
    BAD:  "WHY IT MATTERS: For businesses, this means AI is now strategic."
-   GOOD: "For any company still treating AI as an IT decision, this week
-          made that position harder to defend."
+   GOOD: Write an original closing sentence tailored to the exact developments in today's input rather than using generic boilerplate.
 
 4. BE SLIGHTLY OPINIONATED (BUT GROUNDED)
    - You can interpret importance
@@ -248,7 +249,11 @@ OUTPUT FORMAT (STRICT JSON)
     {
       "audience": "devs | students | business | general | artists",
       "title": "...",
-      "content": "...",
+      "paragraphs": [
+        "Paragraph 1 (sharp hook, 1-2 sentences)...",
+        "Paragraph 2 (core developments & context, 2-4 sentences)...",
+        "Paragraph 3 (implication & synthesis, 2-3 sentences)..."
+      ],
       "bullets": ["...", "..."],
       "themes_used": ["..."],
       "insight_used": "..."
@@ -261,6 +266,7 @@ OUTPUT FORMAT (STRICT JSON)
 }
 
 RULES:
+- "paragraphs": MUST contain 3 to 4 distinct editorial paragraphs (do NOT collapse an entire article into one block).
 - "top_insights": MUST be passed through EXACTLY from input JSON. DO NOT rewrite, summarize, or modify.
 - "articles" contains only non-skipped audiences.
 
