@@ -95,34 +95,34 @@ export interface AudienceStyle {
 
 const AUDIENCE_STYLES: Record<string, AudienceStyle> = {
   devs: {
-    label: "Devs",
-    gradientBanner: "from-blue-600 to-indigo-600",
-    gradientBadge: "from-blue-600 to-indigo-600 text-white",
-    tagClass: "text-blue-700 bg-blue-50",
+    label: "Engineering",
+    gradientBanner: "bg-[#1E3A5F]",
+    gradientBadge: "bg-[#1E3A5F] text-white",
+    tagClass: "text-[#1E3A5F] bg-[#EEF2F6] border border-[#D4DCE6]",
   },
   business: {
-    label: "Business",
-    gradientBanner: "from-emerald-500 to-teal-700",
-    gradientBadge: "from-emerald-500 to-teal-700 text-white",
-    tagClass: "text-emerald-700 bg-emerald-50",
+    label: "Business & Markets",
+    gradientBanner: "bg-[#1F4D3A]",
+    gradientBadge: "bg-[#1F4D3A] text-white",
+    tagClass: "text-[#1F4D3A] bg-[#EDF4F0] border border-[#CFE0D6]",
   },
   general: {
-    label: "General",
-    gradientBanner: "from-rose-500 to-orange-500",
-    gradientBadge: "from-rose-500 to-orange-500 text-white",
-    tagClass: "text-rose-700 bg-rose-50",
+    label: "Briefing",
+    gradientBanner: "bg-[#8B1E24]",
+    gradientBadge: "bg-[#8B1E24] text-white",
+    tagClass: "text-[#8B1E24] bg-[#F9EFEF] border border-[#E8D0D1]",
   },
   students: {
-    label: "Students",
-    gradientBanner: "from-purple-600 to-pink-600",
-    gradientBadge: "from-purple-600 to-pink-600 text-white",
-    tagClass: "text-purple-700 bg-purple-50",
+    label: "Research & Study",
+    gradientBanner: "bg-[#4A3B69]",
+    gradientBadge: "bg-[#4A3B69] text-white",
+    tagClass: "text-[#4A3B69] bg-[#F3F1F7] border border-[#DCD6E6]",
   },
   artists: {
-    label: "Artists",
-    gradientBanner: "from-fuchsia-600 to-rose-500",
-    gradientBadge: "from-fuchsia-600 to-rose-500 text-white",
-    tagClass: "text-fuchsia-700 bg-fuchsia-50",
+    label: "Creative & Media",
+    gradientBanner: "bg-[#6B4423]",
+    gradientBadge: "bg-[#6B4423] text-white",
+    tagClass: "text-[#6B4423] bg-[#F7F2EC] border border-[#E4D8CA]",
   },
 };
 
@@ -130,9 +130,9 @@ export function getAudienceStyle(audience: string): AudienceStyle {
   return (
     AUDIENCE_STYLES[audience.toLowerCase()] ?? {
       label: audience,
-      gradientBanner: "from-gray-700 to-gray-900",
-      gradientBadge: "from-gray-600 to-gray-800 text-white",
-      tagClass: "text-gray-700 bg-gray-100",
+      gradientBanner: "bg-[#2C2A27]",
+      gradientBadge: "bg-[#2C2A27] text-white",
+      tagClass: "text-[#2C2A27] bg-[#F2EFE9] border border-[#DFD9CE]",
     }
   );
 }
@@ -258,6 +258,71 @@ export async function getInsights(newsletterId: string): Promise<InsightRow[]> {
     .eq("newsletter_id", newsletterId);
 
   return (data ?? []) as InsightRow[];
+}
+
+export async function getLatestEditionTopics(
+  publishDate: string
+): Promise<Array<{ topic: string; mentions: number }>> {
+  const { data, error } = await supabase
+    .from("trends")
+    .select("topic, mention_count")
+    .eq("date", publishDate);
+
+  if (error || !data) return [];
+
+  const totals = new Map<string, number>();
+  for (const row of data as Array<{ topic: string; mention_count: number }>) {
+    const canonical = canonicalizeTopic(row.topic);
+    totals.set(canonical, (totals.get(canonical) ?? 0) + (row.mention_count ?? 0));
+  }
+
+  return [...totals.entries()]
+    .map(([topic, mentions]) => ({ topic, mentions }))
+    .sort((a, b) => b.mentions - a.mentions)
+    .slice(0, 8);
+}
+
+export async function getRecentEditionsSummary(
+  limit = 6
+): Promise<ArchiveEdition[]> {
+  const { data: newsletters } = await supabase
+    .from("newsletters")
+    .select("id, publish_date, model_used, fallback_used")
+    .order("publish_date", { ascending: false })
+    .limit(limit);
+
+  if (!newsletters || newsletters.length === 0) return [];
+  const nlRows = newsletters as NewsletterRow[];
+  const ids = nlRows.map((n) => n.id);
+
+  const { data: articles } = await supabase
+    .from("articles")
+    .select("newsletter_id, audience, title, themes_used")
+    .in("newsletter_id", ids);
+
+  const byNl = new Map<string, ArchiveArticleSummary[]>();
+  for (const row of (articles ?? []) as Array<ArchiveArticleSummary & { newsletter_id: string }>) {
+    const list = byNl.get(row.newsletter_id) ?? [];
+    list.push({
+      audience: row.audience,
+      title: row.title,
+      themes_used: row.themes_used,
+    });
+    byNl.set(row.newsletter_id, list);
+  }
+
+  const orderMap = new Map(ALL_AUDIENCES.map((a, idx) => [a, idx]));
+  return nlRows.map((nl) => ({
+    id: nl.id,
+    publish_date: nl.publish_date,
+    model_used: nl.model_used,
+    fallback_used: nl.fallback_used,
+    articles: (byNl.get(nl.id) ?? []).sort((a, b) => {
+      const ai = orderMap.get(a.audience.toLowerCase() as AudienceSlug) ?? 99;
+      const bi = orderMap.get(b.audience.toLowerCase() as AudienceSlug) ?? 99;
+      return ai - bi;
+    }),
+  }));
 }
 
 export async function getArchiveEditions(): Promise<ArchiveEdition[]> {

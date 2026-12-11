@@ -9,7 +9,7 @@ export default async function TrendsPage() {
   const rows = await getTrendData();
 
   return (
-    <main className="min-h-screen flex flex-col bg-gray-50/50">
+    <main className="min-h-screen flex flex-col bg-[#F7F5F0] text-[#141413]">
       <Navbar />
       <TrendsClient rows={rows} />
       <Footer />

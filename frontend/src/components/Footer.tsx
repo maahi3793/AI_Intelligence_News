@@ -1,13 +1,31 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
-    <footer className="border-t border-gray-200 mt-24 px-6 py-12 bg-white">
-      <div className="max-w-4xl mx-auto flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
-        <div className="font-semibold tracking-wide text-gray-800 flex items-center space-x-2">
-          <svg className="w-4 h-4 text-indigo-600" fill="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-          <span>AI Intelligence</span>
+    <footer className="border-t-2 border-[#141413] mt-20 px-6 py-10 bg-[#FBF9F5]">
+      <div className="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs text-[#6B675F]">
+        <div className="space-y-1">
+          <div className="font-serif font-bold text-base text-[#141413]">
+            The AI Journal
+          </div>
+          <p className="font-mono uppercase tracking-[0.12em] text-[11px]">
+            Daily Artificial Intelligence Dispatch &amp; Sector Analysis
+          </p>
         </div>
-        <div className="mt-4 md:mt-0">
-          Deterministic News Pipeline &copy; {new Date().getFullYear()}
+
+        <div className="flex items-center space-x-6 font-semibold uppercase tracking-[0.08em]">
+          <Link href="/" className="hover:text-[#141413] transition-colors">
+            Front Page
+          </Link>
+          <Link href="/trends" className="hover:text-[#141413] transition-colors">
+            Market Trends
+          </Link>
+          <Link href="/archive" className="hover:text-[#141413] transition-colors">
+            Archive
+          </Link>
+          <span className="font-mono text-[#8A857C]">
+            &copy; {new Date().getFullYear()}
+          </span>
         </div>
       </div>
     </footer>

@@ -19,43 +19,52 @@ export default function ArticleCard({
   const primaryTheme = article.themes_used?.[0] ?? null;
 
   return (
-    <div className="bg-white rounded-2xl overflow-hidden border border-gray-200 transition-all duration-300 hover:shadow-[0_20px_35px_-15px_rgba(0,0,0,0.1)] hover:-translate-y-1 group flex flex-col h-full">
-      <div className={`h-2 relative bg-gradient-to-r ${style.gradientBanner} w-full`} />
+    <article className="bg-white border border-[#DDD7CB] flex flex-col h-full group transition-colors hover:border-[#ABA395]">
+      <div className={`h-[3px] w-full ${style.gradientBanner}`} />
 
-      <div className="p-8 flex flex-col flex-grow">
-        <div className="mb-4 flex items-center justify-between gap-2">
+      <div className="p-6 sm:p-7 flex flex-col flex-grow">
+        <div className="mb-3 flex items-center justify-between gap-2">
           <span
-            className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest ${style.tagClass}`}
+            className={`px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.12em] ${style.tagClass}`}
           >
             {style.label}
           </span>
-          <span className="text-xs font-semibold text-gray-400">
-            {readMins} min read
+          <span className="font-mono text-[11px] text-[#76726A]">
+            {readMins} MIN READ
           </span>
         </div>
 
-        <h2 className="text-2xl font-extrabold tracking-tight text-gray-900 mb-3 group-hover:text-indigo-600 transition-colors">
-          {article.title}
-        </h2>
+        <h3 className="font-serif text-[1.45rem] font-bold tracking-[-0.015em] leading-[1.2] text-[#141413] mb-2.5 group-hover:text-[#8B1E24] transition-colors">
+          <Link href={`/newsletter/${dateStr}/${article.audience.toLowerCase()}`}>
+            {article.title}
+          </Link>
+        </h3>
 
         {primaryTheme && (
-          <p className="text-xs font-semibold text-indigo-600/80 mb-3 truncate">
+          <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#76726A] mb-3 truncate">
             {primaryTheme}
           </p>
         )}
 
-        <p className="text-gray-600 leading-relaxed line-clamp-4 flex-grow mb-6 text-[1.02rem]">
+        <p className="text-[#4A4843] leading-relaxed line-clamp-4 flex-grow mb-5 text-[0.96rem]">
           {firstParagraph}
         </p>
 
-        <Link
-          href={`/newsletter/${dateStr}/${article.audience.toLowerCase()}`}
-          className="inline-flex items-center text-sm font-bold text-indigo-600 hover:text-indigo-800 transition-colors mt-auto group/btn"
-        >
-          Read full briefing
-          <span className="ml-1 group-hover/btn:translate-x-1 transition-transform">→</span>
-        </Link>
+        <div className="pt-4 border-t border-[#EFEAE0] flex items-center justify-between">
+          <Link
+            href={`/newsletter/${dateStr}/${article.audience.toLowerCase()}`}
+            className="inline-flex items-center text-xs font-bold uppercase tracking-[0.1em] text-[#141413] hover:text-[#8B1E24] transition-colors"
+          >
+            Read Dispatch
+            <span className="ml-1.5">→</span>
+          </Link>
+          {article.bullets && article.bullets.length > 0 && (
+            <span className="font-mono text-[11px] text-[#8A857C]">
+              {article.bullets.length} takeaways
+            </span>
+          )}
+        </div>
       </div>
-    </div>
+    </article>
   );
 }

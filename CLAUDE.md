@@ -46,9 +46,9 @@ Canonicalizes AI companies, models, and concepts via `ENTITY_CANONICAL_ALIASES` 
 ## Frontend (`frontend/`)
 
 - **Stack:** Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Recharts 3, `@supabase/supabase-js`.
-- **Theme:** Light editorial design (`#FAFAFA` background, `#FFFFFF` cards, `#4F46E5` indigo accent, drop-cap serif article prose).
+- **Theme:** Serious newsroom broadsheet aesthetic (`#F7F5F0` archival paper canvas, `#FFFFFF` cards with hairline `#DDD7CB` borders, `#141413` ink, `#8B1E24` crimson accent, `Newsreader` serif + `Inter` + `JetBrains Mono`).
 - **Routes:**
-  - `/` — Latest briefing (`Vol. YYYY-MM-DD`), Strategic Overview, omitted-audience indicator, article cards, previous edition link.
+  - `/` — Broadsheet front page (`VOL. YYYY-MM-DD`, Lead Dispatch, Desk Dispatches grid, Strategic Signals rail, Today's Entity Wire, Recent Editions strip).
   - `/trends` — Server-rendered data hydration (paginated across all `trends` rows, canonical topic merging), `7D / 30D / 90D / All Time` window selector, interactive multi-topic Recharts `AreaChart`, Breakout & Emerging Signals (`NEW` / `SURGING`), and searchable topic directory.
   - `/archive` — Paginated full-edition index grouped by month with search and audience filters.
   - `/newsletter/[date]` — Full volume with Strategic Overview, prev/next edition links, audience jump pills, and full articles.

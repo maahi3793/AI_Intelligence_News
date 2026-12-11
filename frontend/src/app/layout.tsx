@@ -1,25 +1,40 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const newsreader = Newsreader({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "AI Intelligence | Premium AI News & Analysis",
-  description: "The definitive daily briefing for artificial intelligence. Deterministic filtering, curated insights, and deep-technical analysis across development, business, and strategy.",
-  keywords: ["AI News", "Artificial Intelligence", "Machine Learning", "Tech Briefing", "LLM", "Generative AI"],
-  authors: [{ name: "AI Intelligence Engine" }],
+  title: "The AI Journal | Daily Intelligence & Analysis",
+  description:
+    "Daily reporting and analytical briefings on artificial intelligence infrastructure, frontier models, policy, and enterprise strategy.",
+  keywords: [
+    "AI News",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Tech Briefing",
+    "LLM",
+    "Enterprise AI",
+  ],
+  authors: [{ name: "The AI Journal" }],
   openGraph: {
-    title: "AI Intelligence | Daily Analytical Briefing",
-    description: "Navigate the noise of AI with our curated, high-signal intelligence gathering system.",
+    title: "The AI Journal | Daily Intelligence & Analysis",
+    description:
+      "Authoritative daily intelligence covering AI models, infrastructure, markets, and policy.",
     type: "website",
   },
 };
@@ -33,9 +48,11 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-[#F7F5F0] text-[#141413] font-sans">
+        {children}
+      </body>
     </html>
   );
 }

@@ -47,29 +47,29 @@ export default async function NewsletterDate({
   const omittedAudiences = getOmittedAudiences(articles);
 
   return (
-    <main className="min-h-screen flex flex-col bg-gray-50/50">
+    <main className="min-h-screen flex flex-col bg-[#F7F5F0] text-[#141413]">
       <Navbar />
 
-      <div className="flex-grow max-w-4xl mx-auto w-full px-4 sm:px-6 py-14">
+      <div className="flex-grow max-w-4xl mx-auto w-full px-4 sm:px-6 py-12">
         {/* Prev / Next Edition Navigation */}
-        <div className="flex items-center justify-between text-xs font-bold text-gray-500 mb-8">
+        <div className="flex items-center justify-between font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#6B675F] mb-8 pb-3 border-b border-[#DDD7CB]">
           {prevDate ? (
             <Link
               href={`/newsletter/${prevDate}`}
-              className="hover:text-indigo-600 transition-colors"
+              className="hover:text-[#8B1E24] transition-colors"
             >
               ← Older ({prevDate})
             </Link>
           ) : (
             <span />
           )}
-          <Link href="/archive" className="hover:text-indigo-600 transition-colors">
+          <Link href="/archive" className="hover:text-[#141413] transition-colors">
             All Editions
           </Link>
           {nextDate ? (
             <Link
               href={`/newsletter/${nextDate}`}
-              className="hover:text-indigo-600 transition-colors"
+              className="hover:text-[#8B1E24] transition-colors"
             >
               Newer ({nextDate}) →
             </Link>
@@ -78,15 +78,15 @@ export default async function NewsletterDate({
           )}
         </div>
 
-        <header className="mb-12 border-b border-gray-200 pb-10 flex flex-col items-center text-center">
-          <div className="bg-indigo-100 text-indigo-700 px-4 py-1.5 rounded-full font-bold uppercase tracking-widest text-xs mb-5">
+        <header className="mb-12 border-b-2 border-[#141413] pb-10 flex flex-col items-center text-center">
+          <div className="font-mono text-[#8B1E24] uppercase tracking-[0.16em] text-xs font-bold mb-4">
             Official Briefing · {formatPublishDate(date)}
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black text-gray-900 tracking-tight">
+          <h1 className="font-serif text-4xl sm:text-5xl font-bold text-[#141413] tracking-tight">
             Volume {date}
           </h1>
-          <p className="text-gray-500 mt-3 text-base sm:text-lg font-medium">
-            {articles.length} audience briefings · {insights.length} strategic insights
+          <p className="text-[#6B675F] mt-3 font-mono text-xs uppercase tracking-[0.1em]">
+            {articles.length} Desk Dispatches · {insights.length} Strategic Signals
           </p>
 
           {/* Audience Quick Jump */}
@@ -98,7 +98,7 @@ export default async function NewsletterDate({
                   <a
                     key={art.id}
                     href={`#article-${art.audience.toLowerCase()}`}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider hover:opacity-85 transition-opacity ${style.tagClass}`}
+                    className={`px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] hover:opacity-85 transition-opacity ${style.tagClass}`}
                   >
                     {style.label}
                   </a>
@@ -108,7 +108,7 @@ export default async function NewsletterDate({
           )}
 
           {omittedAudiences.length > 0 && (
-            <p className="mt-4 text-xs text-gray-400">
+            <p className="mt-4 text-xs text-[#76726A]">
               Omitted in this edition (no qualifying signal):{" "}
               {omittedAudiences.map((a) => getAudienceStyle(a).label).join(", ")}
             </p>

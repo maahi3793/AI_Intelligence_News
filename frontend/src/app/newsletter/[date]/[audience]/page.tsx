@@ -59,17 +59,17 @@ export default async function IsolatedArticle({
   }
 
   return (
-    <main className="min-h-screen flex flex-col bg-gray-50/50">
+    <main className="min-h-screen flex flex-col bg-[#F7F5F0] text-[#141413]">
       <Navbar />
 
       <div className="flex-grow w-full py-10">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 mb-4 flex flex-wrap items-center justify-between gap-4">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 mb-4 pb-4 border-b border-[#DDD7CB] flex flex-wrap items-center justify-between gap-4">
           <Link
             href={`/newsletter/${date}`}
-            className="inline-flex items-center text-sm font-bold text-gray-500 hover:text-indigo-600 transition-colors group"
+            className="inline-flex items-center font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#5C5850] hover:text-[#8B1E24] transition-colors group"
           >
             <span className="mr-2 group-hover:-translate-x-1 transition-transform">←</span>
-            Full Volume {date}
+            Volume {date}
           </Link>
 
           {/* Sibling Audience Switcher */}
@@ -81,9 +81,9 @@ export default async function IsolatedArticle({
                 <Link
                   key={sib.id}
                   href={`/newsletter/${date}/${sib.audience.toLowerCase()}`}
-                  className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
+                  className={`px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] transition-all ${
                     isCurrent
-                      ? "bg-gray-900 text-white shadow-sm"
+                      ? "bg-[#141413] text-[#F7F5F0]"
                       : `${style.tagClass} hover:opacity-80`
                   }`}
                 >
