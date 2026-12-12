@@ -1,80 +1,132 @@
 {
-  "date": "2026-12-10",
-  "total_input_articles": 6134,
-  "total_after_filter": 13,
+  "date": "2026-12-11",
+  "total_input_articles": 10,
+  "total_after_filter": 10,
   "themes": [
     {
       "name": "Model Releases & Capabilities",
-      "description": "Evaluation methodologies and developer tool ecosystems are expanding for AI agent memory, safety, and local tool execution.",
-      "why_it_matters": "Standardizing memory benchmarks, EU harmful manipulation evaluations, and local runtime support via tools like Datasette and Hugging Face enables robust agent testing and deployment.",
+      "description": "Open models and alternative architectures such as diffusion language models and mixture-of-experts are expanding capabilities with focus on memory auditing and decoding efficiency.",
+      "why_it_matters": "Innovations in diffusion language models and self-speculative MoE architectures introduce alternative paradigms to autoregressive models, while membership inference research highlights ongoing privacy and memorization vulnerabilities in pretraining data.",
       "developments": [
-        "[Hugging Face]: Hugging Face releases recall-eval \u2192 benchmarks agent memory retrieval performance.",
-        "[Hugging Face]: Hugging Face introduces eval-eval-eu-ai-office \u2192 provides open, standardized reporting for EU AI Office harmful manipulation evaluations.",
-        "[Simon Willison]: Simon Willison demonstrates datasette-llama-server for running local LLMs like Qwen \u2192 integrates local model inference with data applications."
+        "[arXiv]: arXiv researchers present Towards Membership Inference on the Pretraining Data of Diffusion Language Models \u2192 evaluates memorization risks in non-autoregressive language models.",
+        "[Thinking Machines Lab]: Thinking Machines Releases Inkling 2 Mini Base, a 26.4B Open Base Model \u2192 provides a looped MoE open base checkpoint on Hugging Face and Tinker.",
+        "[Zyphra]: Zyphra Releases ZAYA1.5-8B-Diffusion \u2192 delivers an Apache 2.0 MoE diffusion language model with self-speculative decoding up to 2.1x faster."
+      ],
+      "confidence": "medium",
+      "trend": "growing"
+    },
+    {
+      "name": "Research & Breakthroughs",
+      "description": "The AI research community is advancing formal verification for AI-generated code and addressing the reliability metrics of agentic kernel generation.",
+      "why_it_matters": "Relying on speedup metrics alone is insufficient for agentic kernel generation; shifting from vibe-coding to verified-coding ensures operational correctness through human-architected and AI-assisted verification frameworks.",
+      "developments": [
+        "[arXiv]: arXiv researchers explore From Vibe-Coding to Verified-Coding in nano-vLLM \u2192 demonstrates human-architected, AI-assisted verification for MoE-inference support.",
+        "[arXiv]: arXiv researchers analyze Capability, Correctness, and Coverage in Agentic Kernel Generation \u2192 argues speedups are an unreliable progress measure compared to correctness."
       ],
       "confidence": "high",
       "trend": "growing"
     },
     {
       "name": "AI Products & Features",
-      "description": "Autonomous agents face practical UX and web-friction hurdles while enterprise and media organizations mandate internal AI workflow adoption.",
-      "why_it_matters": "While news organizations mandate journalist AI tool usage, automated web agents still stumble on basic hurdles like cookies and authentication, highlighting the gap between productivity mandates and actual agent reliability.",
+      "description": "Application ecosystems and design software are integrating agentic query tools and overhauling architectures to reduce operational expenses.",
+      "why_it_matters": "The expansion of tools like Datasette Agent and GraphQL integrations alongside cost-efficient AI design assistants like Canva's Cora demonstrates a pragmatic push toward scalable, lower-cost application features.",
       "developments": [
-        "[Fdaudens Substack]: Researchers benchmark personal AI agents on news site navigation \u2192 reveals frequent roadblocks like cookie prompts and auth barriers.",
-        "[Poynter]: McClatchy compels regional newspaper reporters to use internal AI summarization agents \u2192 enforces operational workflow integration under threat of discipline."
+        "[Simon Willison]: Simon Willison releases datasette-graphql 3.2a0 with Datasette Agent support \u2192 enables agent-assisted query composition against SQLite data.",
+        "[Canva]: Canva overhauls AI architecture to launch Cora \u2192 slashes computing expenses for automated creative design generation."
       ],
       "confidence": "medium",
-      "trend": "stable"
+      "trend": "emerging"
     },
     {
       "name": "AI Infrastructure & Hardware",
-      "description": "Infrastructure scalability faces financial headwinds as data center projects pause, while hardware monitoring and local execution frameworks mature.",
-      "why_it_matters": "Funding constraints on major data center builds signal capital deployment friction, while advanced node health validation and local agent platforms secure the underlying compute stack.",
-      "confidence": "medium",
-      "trend": "growing",
+      "description": "Inference efficiency optimizations, speculative decoding hardware balance, and retail AI assistant scaling via Nvidia Nemotron are active focus areas.",
+      "why_it_matters": "While speculative decoding like EAGLE-3 can double speeds on heavy GPUs, cost and compute trade-offs at full batches require careful hardware-level optimization for retail and enterprise agent deployments.",
       "developments": [
-        "[India Today]: Elon Musk flags AI data center funding challenges as Anthropic-backed Nscale West Virginia project pauses \u2192 highlights capital constraints in large-scale infrastructure.",
-        "[Nvidia Developer]: Nvidia releases GPU Health Validation for AI factories \u2192 optimizes workload assignment and node recovery.",
-        "[Nvidia Blog]: Perplexity Computer extends agent execution to local hardware using Nvidia accelerated computing and Nemotron models \u2192 decentralizes agent operations."
-      ]
-    },
-    {
-      "name": "Regulation & Risk",
-      "description": "Legal challenges regarding copyright infringement on training data and long-term capability forecasting are active areas of scrutiny.",
-      "why_it_matters": "Ongoing litigation by major publishers against AI developers and tracking of long-term existential risk projections shape regulatory boundaries and compliance costs.",
-      "developments": [
-        "[The Guardian]: New York Times sues Elon Musk's SpaceXSI in federal court \u2192 alleges chatbot Grok was trained on copyrighted articles without permission.",
-        "[Technology Review]: MIT Technology Review tracks the accuracy of the 2025 'AI 2027' capability forecasting report \u2192 evaluates progress against multi-year AI timeline predictions."
+        "[Nvidia Developer]: Nvidia releases guidance to scale retail AI assistants with NVIDIA Nemotron \u2192 addresses third-party agent bottlenecks in retail channels.",
+        "[Dev.to]: Community benchmarking indicates EAGLE-3 speculative decoding doubles speed on H100s under spare compute \u2192 notes increased costs at full batches."
       ],
       "confidence": "medium",
       "trend": "stable"
     }
   ],
   "top_insights": [
-    "Agent reliability is increasingly constrained by front-end friction like authentication and cookie handling rather than just model intelligence, highlighting the need for robust browser automation benchmarks.",
-    "Enterprise infrastructure scaling faces emergent financial friction, evidenced by high-profile data center project pauses, even as GPU node validation and local hardware runtimes continue to advance.",
-    "Legal and compliance pressures are intensifying as publishers pursue copyright litigation over training data while developer ecosystems rush to adopt standardized evaluation frameworks like EU harmful manipulation reporting."
+    "Alternative model paradigms like diffusion language models and mixture-of-experts are maturing with native self-speculative decoding, shifting performance focus toward inference efficiency and memory privacy risks.",
+    "The software engineering stack is transitioning from raw speedup generation to rigorous correctness, as evidenced by formal verification workflows replacing unverified AI code generation.",
+    "Enterprise infrastructure and creative platforms are aggressively restructuring architectures to control computing expenses, balancing the cost trade-offs of speculative decoding and agentic assistant scaling."
   ],
   "signal_vs_noise": {
     "strong_signal": [
-      "Hugging Face recall-eval memory benchmark release",
-      "Nvidia GPU Health Validation for AI factories",
-      "New York Times copyright lawsuit against SpaceXSI/Grok"
+      "Zyphra ZAYA1.5-8B-Diffusion self-speculative model release",
+      "Verification frameworks for agentic code generation and kernel correctness",
+      "Canva architectural overhaul for cost-efficient AI design assistant Cora"
     ],
     "weak_signal": [
-      "Google and Kaggle AI Evaluation Intensive course announcement",
-      "Datasette llama-server macOS plugin minor releases"
+      "Datasette GraphQL plugin minor version release 3.2a0",
+      "General developer discussions on speculative decoding cost trade-offs"
     ]
   },
   "temporal_analysis": {
     "new_signals": [
-      "EU AI Office harmful manipulation evaluation reporting frameworks",
-      "Agent web navigation failure benchmarking on news sites",
-      "Media union disputes over mandatory internal AI reporter tooling"
+      "Diffusion language model membership inference and pretraining memorization risks",
+      "Self-speculative MoE diffusion architectures (ZAYA1.5-8B-Diffusion)",
+      "Formal verification workflows applied to MoE-inference support (verified-coding)"
     ],
     "decayed_signals": [
       "Qualcomm mobile AI companion coprocessor development (unconfirmed)",
-      "Ankit Jain lab migration (unconfirmed)"
+      "Ankit Jain lab migration (unconfirmed)",
+      "EU AI Office harmful manipulation evaluation reporting frameworks (unconfirmed)"
     ]
-  }
+  },
+  "source_articles": [
+    {
+      "title": "Towards Membership Inference on the Pretraining Data of Diffusion Language Models",
+      "url": "https://arxiv.org/abs/2612.16080",
+      "source_domain": "arxiv.org"
+    },
+    {
+      "title": "From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM",
+      "url": "https://arxiv.org/abs/2612.16993",
+      "source_domain": "arxiv.org"
+    },
+    {
+      "title": "Beyond Speedups: Capability, Correctness, and Coverage in Agentic Kernel Generation",
+      "url": "https://arxiv.org/abs/2612.15895",
+      "source_domain": "arxiv.org"
+    },
+    {
+      "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
+      "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+      "source_domain": "simonwillison.net"
+    },
+    {
+      "title": "Thinking Machines Releases Inkling 2 Mini Base, a 26.4B Open Base Model",
+      "url": "https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/",
+      "source_domain": "marktechpost.com"
+    },
+    {
+      "title": "datasette-graphql 3.2a0",
+      "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/",
+      "source_domain": "simonwillison.net"
+    },
+    {
+      "title": "Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron",
+      "url": "https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/",
+      "source_domain": "developer.nvidia.com"
+    },
+    {
+      "title": "Zyphra Releases ZAYA1.5-8B-Diffusion: A Self-Speculative MoE Diffusion LLM With 1.3B Active Parameters and Up to 2.1x Faster Decoding",
+      "url": "https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/",
+      "source_domain": "marktechpost.com"
+    },
+    {
+      "title": "Does speculative decoding make LLM inference faster and cheaper?",
+      "url": "https://dev.to/viswaretas_kotra/does-speculative-decoding-make-llm-inference-faster-and-cheaper-2d58",
+      "source_domain": "dev.to"
+    },
+    {
+      "title": "Canva overhauls AI architecture to launch cost-efficient design assistant Cora",
+      "url": "https://www.manilatimes.net/2026/12/11/business/science-technology/canva-overhauls-ai-architecture-to-launch-cost-efficient-design-assistant-cora/2488670",
+      "source_domain": "manilatimes.net"
+    }
+  ]
 }
