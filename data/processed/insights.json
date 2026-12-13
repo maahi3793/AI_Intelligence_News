@@ -1,132 +1,128 @@
 {
-  "date": "2026-12-11",
-  "total_input_articles": 10,
-  "total_after_filter": 10,
+  "date": "2026-12-12",
+  "total_input_articles": 12,
+  "total_after_filter": 6,
   "themes": [
     {
-      "name": "Model Releases & Capabilities",
-      "description": "Open models and alternative architectures such as diffusion language models and mixture-of-experts are expanding capabilities with focus on memory auditing and decoding efficiency.",
-      "why_it_matters": "Innovations in diffusion language models and self-speculative MoE architectures introduce alternative paradigms to autoregressive models, while membership inference research highlights ongoing privacy and memorization vulnerabilities in pretraining data.",
-      "developments": [
-        "[arXiv]: arXiv researchers present Towards Membership Inference on the Pretraining Data of Diffusion Language Models \u2192 evaluates memorization risks in non-autoregressive language models.",
-        "[Thinking Machines Lab]: Thinking Machines Releases Inkling 2 Mini Base, a 26.4B Open Base Model \u2192 provides a looped MoE open base checkpoint on Hugging Face and Tinker.",
-        "[Zyphra]: Zyphra Releases ZAYA1.5-8B-Diffusion \u2192 delivers an Apache 2.0 MoE diffusion language model with self-speculative decoding up to 2.1x faster."
-      ],
-      "confidence": "medium",
-      "trend": "growing"
-    },
-    {
       "name": "Research & Breakthroughs",
-      "description": "The AI research community is advancing formal verification for AI-generated code and addressing the reliability metrics of agentic kernel generation.",
-      "why_it_matters": "Relying on speedup metrics alone is insufficient for agentic kernel generation; shifting from vibe-coding to verified-coding ensures operational correctness through human-architected and AI-assisted verification frameworks.",
+      "description": "Academic research is advancing deterministic governance for Agentic GraphRAG, auditing age-conditioned biases in emergency triage VAE-LLM counterfactuals, and utilizing fragment-constrained MCTS for multi-objective molecule generation.",
+      "why_it_matters": "Addressing the non-determinism of large language models through monolithic optimization and fragment-constrained sampling is critical for deploying high-precision agentic systems in sensitive domains like finance, medicine, and drug design.",
       "developments": [
-        "[arXiv]: arXiv researchers explore From Vibe-Coding to Verified-Coding in nano-vLLM \u2192 demonstrates human-architected, AI-assisted verification for MoE-inference support.",
-        "[arXiv]: arXiv researchers analyze Capability, Correctness, and Coverage in Agentic Kernel Generation \u2192 argues speedups are an unreliable progress measure compared to correctness."
+        "[arXiv]: arXiv researchers present From Monolithic Optimization to Deterministic Governance: The Main Driver and Trust Guarantee for Stably Exceeding Experts in Agentic GraphRAG \u2192 addresses non-determinism as a fundamental obstacle in high-precision domains.",
+        "[arXiv]: arXiv researchers analyze Growing Old in Latent Space: Auditing Condition-Specific Reliance on Age in Emergency Triage with VAE-LLM Counterfactuals \u2192 evaluates mechanical pattern-matching of age in clinical acuity.",
+        "[arXiv]: arXiv researchers introduce FragMCTS: Fragment-Constrained LLM Sampling Guided by MCTS for Multi-Objective Molecule Generation \u2192 targets therapeutic efficacy, safety, and resistance profiles."
       ],
       "confidence": "high",
       "trend": "growing"
     },
     {
-      "name": "AI Products & Features",
-      "description": "Application ecosystems and design software are integrating agentic query tools and overhauling architectures to reduce operational expenses.",
-      "why_it_matters": "The expansion of tools like Datasette Agent and GraphQL integrations alongside cost-efficient AI design assistants like Canva's Cora demonstrates a pragmatic push toward scalable, lower-cost application features.",
+      "name": "AI Business & Strategy",
+      "description": "Strategic market shifts involve OpenAI establishing its first mainland China subsidiary and partnering with local hardware manufacturers, while Anthropic is scheduled to join the Nasdaq 100 index.",
+      "why_it_matters": "Major AI labs are simultaneously deepening international hardware supply chain integration in key regional markets and achieving significant financial milestones through major index inclusions.",
       "developments": [
-        "[Simon Willison]: Simon Willison releases datasette-graphql 3.2a0 with Datasette Agent support \u2192 enables agent-assisted query composition against SQLite data.",
-        "[Canva]: Canva overhauls AI architecture to launch Cora \u2192 slashes computing expenses for automated creative design generation."
+        "[Economist Times]: OpenAI sets up first mainland China subsidiary and engages local electronics manufacturers Luxshare and Goertek \u2192 expands hardware supply chain presence in China.",
+        "[Tribune India]: Anthropic to join Nasdaq 100 index on December 21, 2026 \u2192 marks major financial integration for the US-based AI enterprise."
       ],
       "confidence": "medium",
       "trend": "emerging"
-    },
-    {
-      "name": "AI Infrastructure & Hardware",
-      "description": "Inference efficiency optimizations, speculative decoding hardware balance, and retail AI assistant scaling via Nvidia Nemotron are active focus areas.",
-      "why_it_matters": "While speculative decoding like EAGLE-3 can double speeds on heavy GPUs, cost and compute trade-offs at full batches require careful hardware-level optimization for retail and enterprise agent deployments.",
-      "developments": [
-        "[Nvidia Developer]: Nvidia releases guidance to scale retail AI assistants with NVIDIA Nemotron \u2192 addresses third-party agent bottlenecks in retail channels.",
-        "[Dev.to]: Community benchmarking indicates EAGLE-3 speculative decoding doubles speed on H100s under spare compute \u2192 notes increased costs at full batches."
-      ],
-      "confidence": "medium",
-      "trend": "stable"
     }
   ],
   "top_insights": [
-    "Alternative model paradigms like diffusion language models and mixture-of-experts are maturing with native self-speculative decoding, shifting performance focus toward inference efficiency and memory privacy risks.",
-    "The software engineering stack is transitioning from raw speedup generation to rigorous correctness, as evidenced by formal verification workflows replacing unverified AI code generation.",
-    "Enterprise infrastructure and creative platforms are aggressively restructuring architectures to control computing expenses, balancing the cost trade-offs of speculative decoding and agentic assistant scaling."
+    "Rigorous mitigation of non-determinism and structural bias in high-precision architectures is shifting academic focus toward deterministic governance and transparent latent-space auditing for medical and financial applications.",
+    "Major foundational AI labs are balancing aggressive international supply chain expansions into alternative regional markets with mainstream financial index integration."
   ],
   "signal_vs_noise": {
     "strong_signal": [
-      "Zyphra ZAYA1.5-8B-Diffusion self-speculative model release",
-      "Verification frameworks for agentic code generation and kernel correctness",
-      "Canva architectural overhaul for cost-efficient AI design assistant Cora"
+      "arXiv research on deterministic governance in Agentic GraphRAG",
+      "VAE-LLM counterfactual auditing for emergency triage reliance on age",
+      "FragMCTS fragment-constrained LLM sampling for multi-objective molecule generation",
+      "OpenAI establishing a mainland China subsidiary and hardware partnerships",
+      "Anthropic joining the Nasdaq 100 index"
     ],
     "weak_signal": [
-      "Datasette GraphQL plugin minor version release 3.2a0",
-      "General developer discussions on speculative decoding cost trade-offs"
+      "Sebastian Raschka commentary on US and Chinese LLM component exchange",
+      "The Verge critique of AI fan film charm",
+      "India Today report on Anthropic cofounder share donations",
+      "The Verge Chamberlain MyQ Terms of Service data policy update",
+      "Economic Times report on RMIT University's Sans AI font to frustrate crawlers",
+      "Goldman Sachs 2027 market outlook report",
+      "McKinsey economic value report on AI by 2035"
     ]
   },
   "temporal_analysis": {
     "new_signals": [
-      "Diffusion language model membership inference and pretraining memorization risks",
-      "Self-speculative MoE diffusion architectures (ZAYA1.5-8B-Diffusion)",
-      "Formal verification workflows applied to MoE-inference support (verified-coding)"
+      "Deterministic governance and monolithic optimization in Agentic GraphRAG",
+      "Age-conditioned latent space auditing via VAE-LLM counterfactuals in emergency triage",
+      "Fragment-constrained LLM sampling guided by MCTS for multi-objective molecule generation",
+      "OpenAI establishing a mainland China subsidiary and regional hardware assembly partnerships",
+      "Anthropic Nasdaq 100 index inclusion"
     ],
     "decayed_signals": [
-      "Qualcomm mobile AI companion coprocessor development (unconfirmed)",
-      "Ankit Jain lab migration (unconfirmed)",
-      "EU AI Office harmful manipulation evaluation reporting frameworks (unconfirmed)"
+      "Model Releases & Capabilities (unconfirmed)",
+      "AI Products & Features (unconfirmed)",
+      "AI Infrastructure & Hardware (unconfirmed)"
     ]
   },
   "source_articles": [
     {
-      "title": "Towards Membership Inference on the Pretraining Data of Diffusion Language Models",
-      "url": "https://arxiv.org/abs/2612.16080",
+      "title": "From Monolithic Optimization to Deterministic Governance: The Main Driver and Trust Guarantee for Stably Exceeding Experts in Agentic GraphRAG",
+      "url": "https://arxiv.org/abs/2612.16401",
       "source_domain": "arxiv.org"
     },
     {
-      "title": "From Vibe-Coding to Verified-Coding: A Case Study in Human-Architected, AI-Assisted, Human-Audited Verification of MoE-Inference Support in nano-vLLM",
-      "url": "https://arxiv.org/abs/2612.16993",
+      "title": "Growing Old in Latent Space: Auditing Condition-Specific Reliance on Age in Emergency Triage with VAE-LLM Counterfactuals",
+      "url": "https://arxiv.org/abs/2612.16769",
       "source_domain": "arxiv.org"
     },
     {
-      "title": "Beyond Speedups: Capability, Correctness, and Coverage in Agentic Kernel Generation",
-      "url": "https://arxiv.org/abs/2612.15895",
+      "title": "FragMCTS: Fragment-Constrained LLM Sampling Guided by MCTS for Multi-Objective Molecule Generation",
+      "url": "https://arxiv.org/abs/2612.16789",
       "source_domain": "arxiv.org"
     },
     {
-      "title": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)",
-      "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
-      "source_domain": "simonwillison.net"
+      "title": "How US and Chinese LLMs Build on Each Other",
+      "url": "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
+      "source_domain": "magazine.sebastianraschka.com"
     },
     {
-      "title": "Thinking Machines Releases Inkling 2 Mini Base, a 26.4B Open Base Model",
-      "url": "https://www.marktechpost.com/2026/12/11/thinking-machines-inkling-2-mini-base/",
-      "source_domain": "marktechpost.com"
+      "title": "AI fan films have none of their low-budget predecessors\u2019 human charm",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
+      "source_domain": "theverge.com"
     },
     {
-      "title": "datasette-graphql 3.2a0",
-      "url": "https://simonwillison.net/2026/Dec/11/datasette-graphql/",
-      "source_domain": "simonwillison.net"
+      "title": "Anthropic cofounder is donating shares to 20 million kids, says all Americans should benefit from AI",
+      "url": "https://www.indiatoday.in/technology/news/story/anthropic-cofounder-is-gifting-shares-to-20-million-kids-says-all-americans-should-benefit-from-ai-3059649-2026-12-12?utm_source=rss",
+      "source_domain": "indiatoday.in"
     },
     {
-      "title": "Serve More Shoppers at Once: Scale Your Retail AI Assistant with NVIDIA Nemotron",
-      "url": "https://developer.nvidia.com/blog/serve-more-shoppers-at-once-scale-your-retail-ai-assistant-with-nvidia-nemotron/",
-      "source_domain": "developer.nvidia.com"
+      "title": "After outcry, Chamberlain decides it doesn\u2019t own your data",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property",
+      "source_domain": "theverge.com"
     },
     {
-      "title": "Zyphra Releases ZAYA1.5-8B-Diffusion: A Self-Speculative MoE Diffusion LLM With 1.3B Active Parameters and Up to 2.1x Faster Decoding",
-      "url": "https://www.marktechpost.com/2026/12/11/zyphra-zaya1-5-8b-diffusion-release/",
-      "source_domain": "marktechpost.com"
+      "title": "Australian researchers create font to frustrate AI bots",
+      "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/australian-researchers-create-font-to-frustrate-ai-bots/articleshow/136645552.cms",
+      "source_domain": "economictimes.indiatimes.com"
     },
     {
-      "title": "Does speculative decoding make LLM inference faster and cheaper?",
-      "url": "https://dev.to/viswaretas_kotra/does-speculative-decoding-make-llm-inference-faster-and-cheaper-2d58",
-      "source_domain": "dev.to"
+      "title": "OpenAI sets up first mainland China subsidiary",
+      "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-sets-up-first-mainland-china-subsidiary/articleshow/136672709.cms",
+      "source_domain": "economictimes.indiatimes.com"
     },
     {
-      "title": "Canva overhauls AI architecture to launch cost-efficient design assistant Cora",
-      "url": "https://www.manilatimes.net/2026/12/11/business/science-technology/canva-overhauls-ai-architecture-to-launch-cost-efficient-design-assistant-cora/2488670",
-      "source_domain": "manilatimes.net"
+      "title": "Hawkish Fed outlook, AI policy and geopolitical risks to shape global markets in 2027: Goldman Sachs",
+      "url": "https://www.tribuneindia.com/news/business/hawkish-fed-outlook-ai-policy-and-geopolitical-risks-to-shape-global-markets-in-2027-goldman-sachs/",
+      "source_domain": "tribuneindia.com"
+    },
+    {
+      "title": "AI could unlock USD 12 trillion by 2035, innovation to drive bulk of gains: Report",
+      "url": "https://www.tribuneindia.com/news/business/ai-could-unlock-usd-12-trillion-by-2035-innovation-to-drive-bulk-of-gains-report/",
+      "source_domain": "tribuneindia.com"
+    },
+    {
+      "title": "Anthropic to join Nasdaq 100 on December 21 alongside GM, Hilton, Kimberly",
+      "url": "https://www.tribuneindia.com/news/business/anthropic-to-join-nasdaq-100-on-december-21-alongside-gm-hilton-kimberly-clark-and-medline/",
+      "source_domain": "tribuneindia.com"
     }
   ]
 }
