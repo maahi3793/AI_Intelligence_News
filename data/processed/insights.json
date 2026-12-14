@@ -1,128 +1,133 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "total_input_articles": 12,
   "total_after_filter": 6,
   "themes": [
     {
-      "name": "Research & Breakthroughs",
-      "description": "Academic research is advancing deterministic governance for Agentic GraphRAG, auditing age-conditioned biases in emergency triage VAE-LLM counterfactuals, and utilizing fragment-constrained MCTS for multi-objective molecule generation.",
-      "why_it_matters": "Addressing the non-determinism of large language models through monolithic optimization and fragment-constrained sampling is critical for deploying high-precision agentic systems in sensitive domains like finance, medicine, and drug design.",
+      "name": "Model Releases & Capabilities",
+      "description": "Technical frameworks for LLM training architectures and new compact Mixture of Experts models are being published, detailing step-by-step methodologies from pretraining to preference optimization.",
+      "why_it_matters": "Understanding exact training mechanics and deploying small-scale open weights models like Bienenelfe-Mini expands developer accessibility and efficiency on single-GPU hardware.",
       "developments": [
-        "[arXiv]: arXiv researchers present From Monolithic Optimization to Deterministic Governance: The Main Driver and Trust Guarantee for Stably Exceeding Experts in Agentic GraphRAG \u2192 addresses non-determinism as a fundamental obstacle in high-precision domains.",
-        "[arXiv]: arXiv researchers analyze Growing Old in Latent Space: Auditing Condition-Specific Reliance on Age in Emergency Triage with VAE-LLM Counterfactuals \u2192 evaluates mechanical pattern-matching of age in clinical acuity.",
-        "[arXiv]: arXiv researchers introduce FragMCTS: Fragment-Constrained LLM Sampling Guided by MCTS for Multi-Objective Molecule Generation \u2192 targets therapeutic efficacy, safety, and resistance profiles."
-      ],
-      "confidence": "high",
-      "trend": "growing"
-    },
-    {
-      "name": "AI Business & Strategy",
-      "description": "Strategic market shifts involve OpenAI establishing its first mainland China subsidiary and partnering with local hardware manufacturers, while Anthropic is scheduled to join the Nasdaq 100 index.",
-      "why_it_matters": "Major AI labs are simultaneously deepening international hardware supply chain integration in key regional markets and achieving significant financial milestones through major index inclusions.",
-      "developments": [
-        "[Economist Times]: OpenAI sets up first mainland China subsidiary and engages local electronics manufacturers Luxshare and Goertek \u2192 expands hardware supply chain presence in China.",
-        "[Tribune India]: Anthropic to join Nasdaq 100 index on December 21, 2026 \u2192 marks major financial integration for the US-based AI enterprise."
+        "[marktechpost.com]: How LLMs Are Trained: A Step-by-Step Guide From Raw Web Text to Reasoning Models \u2192 breaks down pretraining, SFT, preference optimization, and RL across major models.",
+        "[marktechpost.com]: Aleph Alpha Releases Bienenelfe-Mini: 11.9B MoE, 0.65B Active Params \u2192 ships an 11.9B English-German MoE model running on a single GPU under Apache 2.0."
       ],
       "confidence": "medium",
       "trend": "emerging"
+    },
+    {
+      "name": "AI Business & Strategy",
+      "description": "Major foundational labs are committing capital to local community infrastructure, while macroeconomic conditions and interest rate outlooks intersect with AI investment growth.",
+      "why_it_matters": "Enterprise AI leaders are increasingly engaging in local civic initiatives while navigating shifting macroeconomic headwinds and central bank policies impacting market valuations.",
+      "developments": [
+        "[timesofindia.indiatimes.com]: Anthropic and OpenAI pledge $100 million each \u2192 helps ease San Francisco's housing emergency declared by Mayor Daniel Lurie.",
+        "[theage.com.au]: The Fed and markets are on a collision course as AI boom splutters \u2192 highlights investor concerns that Federal Reserve interest rate hikes could impact the AI investment boom."
+      ],
+      "confidence": "medium",
+      "trend": "stable"
+    },
+    {
+      "name": "Regulation & Risk",
+      "description": "Government leaders are calling for structural human oversight and defensive strategies against emerging automated cyber threats.",
+      "why_it_matters": "As cyber threats scale, international leaders are emphasizing the retention of human control and exploring unconventional defensive techniques to safeguard systems.",
+      "developments": [
+        "[bworldonline.com]: Australian Prime Minister Anthony Albanese urges human control of AI amid wave of cyberattacks \u2192 emphasizes maintaining human oversight.",
+        "[techcrunch.com]: Researchers found that video games like Tetris can hinder AI cyberattacks \u2192 identifies unusual mitigation tools against AI-powered threats."
+      ],
+      "confidence": "medium",
+      "trend": "growing"
     }
   ],
   "top_insights": [
-    "Rigorous mitigation of non-determinism and structural bias in high-precision architectures is shifting academic focus toward deterministic governance and transparent latent-space auditing for medical and financial applications.",
-    "Major foundational AI labs are balancing aggressive international supply chain expansions into alternative regional markets with mainstream financial index integration."
+    "The convergence of compact, single-GPU MoE model releases and detailed training literature democratization is lowering technical barriers for localized deployment.",
+    "Major foundational labs are balancing aggressive local civic investments with broader macroeconomic pressures driven by tightening monetary policy and market valuation anxieties.",
+    "International policy discourse is shifting heavily toward mandating strict human oversight as a primary countermeasure against escalating AI-driven cyber threats."
   ],
   "signal_vs_noise": {
     "strong_signal": [
-      "arXiv research on deterministic governance in Agentic GraphRAG",
-      "VAE-LLM counterfactual auditing for emergency triage reliance on age",
-      "FragMCTS fragment-constrained LLM sampling for multi-objective molecule generation",
-      "OpenAI establishing a mainland China subsidiary and hardware partnerships",
-      "Anthropic joining the Nasdaq 100 index"
+      "Marktechpost breakdown of LLM training phases and parameters",
+      "Aleph Alpha Bienenelfe-Mini release details",
+      "Anthropic and OpenAI $100M housing pledges in San Francisco",
+      "Australian PM calls for human control of AI amid cyberattacks"
     ],
     "weak_signal": [
-      "Sebastian Raschka commentary on US and Chinese LLM component exchange",
-      "The Verge critique of AI fan film charm",
-      "India Today report on Anthropic cofounder share donations",
-      "The Verge Chamberlain MyQ Terms of Service data policy update",
-      "Economic Times report on RMIT University's Sans AI font to frustrate crawlers",
-      "Goldman Sachs 2027 market outlook report",
-      "McKinsey economic value report on AI by 2035"
+      "India Today report on OpenAI making an AI gadget with no screen",
+      "TechCrunch report on Claude users requesting AI safety",
+      "Dev.to tutorial on fixing accessibility with an AI agent Mac workflow",
+      "Bild AI job posting on AshbyHQ",
+      "UK's Burnham G20 aims and challenge to Putin"
     ]
   },
   "temporal_analysis": {
     "new_signals": [
-      "Deterministic governance and monolithic optimization in Agentic GraphRAG",
-      "Age-conditioned latent space auditing via VAE-LLM counterfactuals in emergency triage",
-      "Fragment-constrained LLM sampling guided by MCTS for multi-objective molecule generation",
-      "OpenAI establishing a mainland China subsidiary and regional hardware assembly partnerships",
-      "Anthropic Nasdaq 100 index inclusion"
+      "Compact MoE model releases optimized for single-GPU execution",
+      "Direct municipal infrastructure funding commitments from Anthropic and OpenAI",
+      "Macroeconomic friction between Federal Reserve policy and AI market valuations"
     ],
     "decayed_signals": [
-      "Model Releases & Capabilities (unconfirmed)",
-      "AI Products & Features (unconfirmed)",
+      "Research & Breakthroughs (unconfirmed)",
       "AI Infrastructure & Hardware (unconfirmed)"
     ]
   },
   "source_articles": [
     {
-      "title": "From Monolithic Optimization to Deterministic Governance: The Main Driver and Trust Guarantee for Stably Exceeding Experts in Agentic GraphRAG",
-      "url": "https://arxiv.org/abs/2612.16401",
-      "source_domain": "arxiv.org"
+      "title": "How LLMs Are Trained: A Step-by-Step Guide From Raw Web Text to Reasoning Models",
+      "url": "https://www.marktechpost.com/2026/12/13/how-llms-are-trained/",
+      "source_domain": "marktechpost.com"
     },
     {
-      "title": "Growing Old in Latent Space: Auditing Condition-Specific Reliance on Age in Emergency Triage with VAE-LLM Counterfactuals",
-      "url": "https://arxiv.org/abs/2612.16769",
-      "source_domain": "arxiv.org"
+      "title": "Claude users\u2019 biggest request is AI safety",
+      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+      "source_domain": "techcrunch.com"
     },
     {
-      "title": "FragMCTS: Fragment-Constrained LLM Sampling Guided by MCTS for Multi-Objective Molecule Generation",
-      "url": "https://arxiv.org/abs/2612.16789",
-      "source_domain": "arxiv.org"
+      "title": "Aleph Alpha Releases Bienenelfe-Mini: 11.9B MoE, 0.65B Active Params",
+      "url": "https://www.marktechpost.com/2026/12/13/aleph-alpha-bienenelfe-mini-moe-model/",
+      "source_domain": "marktechpost.com"
     },
     {
-      "title": "How US and Chinese LLMs Build on Each Other",
-      "url": "https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on",
-      "source_domain": "magazine.sebastianraschka.com"
-    },
-    {
-      "title": "AI fan films have none of their low-budget predecessors\u2019 human charm",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1055263/ai-desi-batman",
-      "source_domain": "theverge.com"
-    },
-    {
-      "title": "Anthropic cofounder is donating shares to 20 million kids, says all Americans should benefit from AI",
-      "url": "https://www.indiatoday.in/technology/news/story/anthropic-cofounder-is-gifting-shares-to-20-million-kids-says-all-americans-should-benefit-from-ai-3059649-2026-12-12?utm_source=rss",
+      "title": "OpenAI is making AI gadget with no screen, all your questions answered in 10 points",
+      "url": "https://www.indiatoday.in/technology/news/story/openai-is-making-ai-gadget-with-no-screen-all-your-questions-answered-in-10-points-3060400-2026-12-13?utm_source=rss",
       "source_domain": "indiatoday.in"
     },
     {
-      "title": "After outcry, Chamberlain decides it doesn\u2019t own your data",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1054318/chamberlain-myq-tos-jan-6-dec-10-revisions-opt-in-ai-training-intellectual-property",
-      "source_domain": "theverge.com"
+      "title": "The Fed and markets are on a collision course as AI boom splutters",
+      "url": "https://www.theage.com.au/business/markets/the-fed-and-markets-are-on-a-collision-course-as-ai-boom-splutters-20261214-p61m5o.html",
+      "source_domain": "theage.com.au"
     },
     {
-      "title": "Australian researchers create font to frustrate AI bots",
-      "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/australian-researchers-create-font-to-frustrate-ai-bots/articleshow/136645552.cms",
+      "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
+      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "source_domain": "techcrunch.com"
+    },
+    {
+      "title": "AI could unlock $12 trillion by 2035, innovation to drive bulk of gains: Report",
+      "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/ai-could-unlock-12-trillion-by-2035-innovation-to-drive-bulk-of-gains-report/articleshow/136698733.cms",
       "source_domain": "economictimes.indiatimes.com"
     },
     {
-      "title": "OpenAI sets up first mainland China subsidiary",
-      "url": "https://economictimes.indiatimes.com/tech/artificial-intelligence/openai-sets-up-first-mainland-china-subsidiary/articleshow/136672709.cms",
-      "source_domain": "economictimes.indiatimes.com"
+      "title": "Two of the biggest AI companies pledge $100 million each to fix \u2018house problem\u2019 that San Francisco mayor Daniel Lurie declared \u2018emergency\u2019",
+      "url": "https://timesofindia.indiatimes.com/technology/tech-news/two-of-the-biggest-ai-companies-pledge-100-million-each-to-fix-house-problem-that-san-francisco-mayor-daniel-lurie-declared-emergency/articleshow/136699513.cms",
+      "source_domain": "timesofindia.indiatimes.com"
     },
     {
-      "title": "Hawkish Fed outlook, AI policy and geopolitical risks to shape global markets in 2027: Goldman Sachs",
-      "url": "https://www.tribuneindia.com/news/business/hawkish-fed-outlook-ai-policy-and-geopolitical-risks-to-shape-global-markets-in-2027-goldman-sachs/",
-      "source_domain": "tribuneindia.com"
+      "title": "UK's Burnham arrives at G20 with AI aims, challenge to Putin - BusinessWorld Online",
+      "url": "https://bworldonline.com/world/2026/12/14/800746/uks-burnham-arrives-at-g20-with-ai-aims-challenge-to-putin/",
+      "source_domain": "bworldonline.com"
     },
     {
-      "title": "AI could unlock USD 12 trillion by 2035, innovation to drive bulk of gains: Report",
-      "url": "https://www.tribuneindia.com/news/business/ai-could-unlock-usd-12-trillion-by-2035-innovation-to-drive-bulk-of-gains-report/",
-      "source_domain": "tribuneindia.com"
+      "title": "Australian prime minister urges human control of AI amid wave of cyberattacks - BusinessWorld Online",
+      "url": "https://bworldonline.com/world/2026/12/14/800739/australian-prime-minister-urges-human-control-of-ai-amid-wave-of-cyberattacks/",
+      "source_domain": "bworldonline.com"
     },
     {
-      "title": "Anthropic to join Nasdaq 100 on December 21 alongside GM, Hilton, Kimberly",
-      "url": "https://www.tribuneindia.com/news/business/anthropic-to-join-nasdaq-100-on-december-21-alongside-gm-hilton-kimberly-clark-and-medline/",
-      "source_domain": "tribuneindia.com"
+      "title": "Fixing Accessibility With an AI Agent: My 8-Step Mac Workflow, From Lighthouse to VoiceOver (2026)",
+      "url": "https://dev.to/jeff_feldman_7ab3898/fixing-accessibility-with-an-ai-agent-my-8-step-mac-workflow-from-lighthouse-to-voiceover-2026-2m9o",
+      "source_domain": "dev.to"
+    },
+    {
+      "title": "Bild AI (YC W25) Is a Founding Product Engineer",
+      "url": "https://jobs.ashbyhq.com/bild-ai/f147abf8-7548-46e4-bf0f-5873fdf16036",
+      "source_domain": "jobs.ashbyhq.com"
     }
   ]
 }
