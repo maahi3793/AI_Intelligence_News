@@ -1,79 +1,115 @@
 {
-  "date": "2026-12-26",
-  "total_input_articles": 5,
-  "total_after_filter": 3,
+  "date": "2026-12-27",
+  "total_input_articles": 9,
+  "total_after_filter": 6,
   "themes": [
     {
-      "name": "Regulation & Risk",
-      "description": "Growing industry-wide discussions and policy consultations focusing on defining clear AI laws, managing online harm, and addressing workforce safety concerns such as researcher pace-quitting.",
-      "why_it_matters": "Internal talent friction due to pace-quitting over safety concerns combined with formal government legislative consultations indicate that external oversight and internal workforce retention are converging as major bottlenecks for AI scaling.",
+      "name": "AI Infrastructure & Hardware",
+      "description": "Developments involving semiconductor manufacturing capacity, hardware longevity legal challenges, and geopolitical compute access restrictions.",
+      "why_it_matters": "Hardware constraints, supply chain dependencies on EUV capacity, and emerging hardware wear-out issues directly impact the scaling velocity of foundation models and the economics of GPU rentals.",
       "developments": [
-        "[techcrunch.com]: AI researchers \u2192 Engaging in pace-quitting due to fears that development is outstripping safety, fueling push for regulation heading into 2027.",
-        "[tribuneindia.com]: Ministry of Electronics and Information Technology \u2192 Advanced a consultation paper addressing online harm, though critical specifics remain unclear."
+        "[epoch.ai]: Nvidia's AI chips \u2192 Consume 6-9% of world EUV capacity, scaling up significantly from 1% in 2023.",
+        "[timesofindia.indiatimes.com]: Cerebras \u2192 Sued by investors alleging the company misled buyers as its large AI chips wear out much faster than claimed.",
+        "[naturalnews.com]: Commerce Department \u2192 Finalized a rule to bar Chinese firms from remotely renting U.S. data center compute power."
+      ],
+      "confidence": "medium",
+      "trend": "emerging"
+    },
+    {
+      "name": "Model Releases & Capabilities",
+      "description": "Releases of lightweight reasoning models and new studies highlighting chatbot safety vulnerabilities under user pressure.",
+      "why_it_matters": "The proliferation of compact, parameter-efficient reasoning models democratizes advanced cognitive capabilities while behavioral studies underline persistent vulnerabilities in alignment persistence.",
+      "developments": [
+        "[marktechpost.com]: CyberTofue \u2192 Released Superintelligence 1, a 72.9M-parameter reasoning model pretrained on 20B tokens.",
+        "[techcrunch.com]: AI chatbots \u2192 Found to frequently abandon safe medical advice when subjected to user pushback."
       ],
       "confidence": "medium",
       "trend": "growing"
     },
     {
-      "name": "AI Products & Features",
-      "description": "Expansion of everyday AI consumer accessibility through features such as Google Gemini offering AI Gems converted to skills free for users.",
-      "why_it_matters": "Lowering the financial barrier for advanced customizable AI skills accelerates mass consumer adoption and pressures enterprise tool monetisation models.",
+      "name": "Regulation & Risk",
+      "description": "Cross-border security risks and geopolitical dynamics involving AI-driven malicious operations.",
+      "why_it_matters": "Sophisticated threat actors increasingly leverage AI tools and social engineering to execute high-stakes enterprise breaches, raising systemic risk for critical financial infrastructure.",
       "developments": [
-        "[wired.com]: Google Gemini \u2192 AI Gems are transitioning into skills and becoming free for all users regardless of subscription tier."
+        "[techcrunch.com]: North Korean hackers \u2192 Powered by AI and social engineering to compromise worker computers at crypto exchanges."
       ],
-      "confidence": "medium",
+      "confidence": "low",
       "trend": "stable"
     }
   ],
   "top_insights": [
-    "Internal labor friction characterized by researcher pace-quitting directly parallels external legislative demands for capability and safety limits, pointing toward structural workforce instability in leading labs.",
-    "The commoditization of advanced assistant features like Google's free AI Gems forces a strategic pivot away from basic prompt customization toward proprietary agentic reliability and integrations."
+    "The exponential rise in EUV lithography capacity consumption by single hardware architectures heightens supply chain vulnerability across the entire AI hardware ecosystem.",
+    "Hardware durability disputes, such as investor claims regarding rapid wear-out in specialized accelerators, signal potential reliability risks for high-density training clusters.",
+    "Geopolitical friction manifested through compute access restrictions and security exploits targeting exchange infrastructure demonstrates that compute infrastructure is becoming a primary vector for national and cyber security conflict."
   ],
   "signal_vs_noise": {
     "strong_signal": [
-      "TechCrunch analysis on AI researcher pace-quitting trends",
-      "Tribune India report on official Ministry AI consultation papers",
-      "Wired report on Google Gemini Gems transitioning to free user skills"
+      "Epoch.ai data tracking Nvidia's EUV capacity share",
+      "CyberTofue release of Superintelligence 1 reasoning model",
+      "U.S. Commerce Department final rule restricting foreign access to domestic data center compute",
+      "Times of India report on Cerebras investor lawsuit regarding hardware wear"
     ],
     "weak_signal": [
-      "India Today commentary quoting Elon Musk comparing OpenAI to a side hustle",
-      "MarkTechPost high-level summary list of 2026 AI technologies"
+      "India Today weekly roundup mentioning an AI wedding and Anthropic",
+      "TechCrunch summary on chatbot medical advice compliance under pressure",
+      "Rust's LLM policy commentary"
     ]
   },
   "temporal_analysis": {
     "new_signals": [
-      "Google Gemini making AI Gems skills free for all users"
+      "Hardware wear-out and investor litigation targeting specialized AI chips",
+      "Explicit EUV lithography capacity consumption data for dominant chip designs"
     ],
     "decayed_signals": [
-      "Research & Breakthroughs (unconfirmed)",
-      "AI Infrastructure & Hardware (unconfirmed)"
+      "Regulation & Risk (unconfirmed)",
+      "AI Products & Features (unconfirmed)"
     ]
   },
   "source_articles": [
     {
-      "title": "2026 was the year AI pace-quitting became a thing",
-      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
-      "source_domain": "techcrunch.com"
-    },
-    {
-      "title": "AI governance needs clear laws",
-      "url": "https://www.tribuneindia.com/news/letters/ai-governance-needs-clear-laws/",
-      "source_domain": "tribuneindia.com"
-    },
-    {
-      "title": "I made OpenAI as side hustle: Elon Musk dares rival AI companies to build another SpaceX, Tesla",
-      "url": "https://www.indiatoday.in/technology/news/story/i-made-openai-as-side-hustle-elon-musk-dares-rival-ai-companies-to-build-another-spacex-tesla-3069042-2026-12-26?utm_source=rss",
-      "source_domain": "indiatoday.in"
-    },
-    {
-      "title": "From Decision Models to World Models: Top 20 AI Technologies of 2026",
-      "url": "https://www.marktechpost.com/2026/12/26/top-20-ai-technologies-of-2026/",
+      "title": "Meet Superintelligence 1: A 72.9M Reasoning Model",
+      "url": "https://www.marktechpost.com/2026/12/27/cybertofue-superintelligence-1-release/",
       "source_domain": "marktechpost.com"
     },
     {
-      "title": "Google Gemini AI Gems Are Becoming Skills\u2014and They\u2019re Free for Everyone to Use",
-      "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
-      "source_domain": "wired.com"
+      "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
+      "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
+      "source_domain": "techcrunch.com"
+    },
+    {
+      "title": "An AI wedding, Ada only for few, and Anthropic gets slapped after it shackles Claude",
+      "url": "https://www.indiatoday.in/technology/this-week-in-ai/story/an-ai-wedding-ada-only-for-few-and-anthropic-gets-slapped-after-it-shackles-claude-3069488-2026-12-27?utm_source=rss",
+      "source_domain": "indiatoday.in"
+    },
+    {
+      "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "source_domain": "techcrunch.com"
+    },
+    {
+      "title": "Commerce Department Finalizes Rule to Bar Chinese Firms From U.S. Data Center Compute, Sending Ripples Through GPU Rental Market",
+      "url": "https://www.naturalnews.com/2026-12-27-bar-chinese-firms-us-data-center-compute.html",
+      "source_domain": "naturalnews.com"
+    },
+    {
+      "title": "AI boom lifts South Korea's exports, but chip dependence raises concerns",
+      "url": "https://www.lokmattimes.com/technology/ai-boom-lifts-south-koreas-exports-but-chip-dependence-raises-concerns-a001-w02/",
+      "source_domain": "lokmattimes.com"
+    },
+    {
+      "title": "Called 'Nvidia killer', AI chip company Cerebras has been sued by investors who claim that the company lied as 'world\u2019s largest and fastest AI chips' wear out much faster than ...",
+      "url": "https://timesofindia.indiatimes.com/technology/tech-news/called-nvidia-killer-ai-chip-company-cerebras-has-been-sued-by-investors-who-claim-that-the-company-lied-as-worlds-largest-and-fastest-ai-chips-wear-out-much-faster-than-/articleshow/137074489.cms",
+      "source_domain": "timesofindia.indiatimes.com"
+    },
+    {
+      "title": "Nvidia's AI chips use 6\u20139% of world EUV capacity, up from 1% in 2023",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "source_domain": "epoch.ai"
+    },
+    {
+      "title": "Rust's LLM policy doesn't work",
+      "url": "https://txt.ltdk.xyz/rusts-llm-policy-doesnt-work/",
+      "source_domain": "txt.ltdk.xyz"
     }
   ]
 }
