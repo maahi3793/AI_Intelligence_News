@@ -1,95 +1,83 @@
 {
-  "date": "2026-12-30",
-  "total_input_articles": 7,
+  "date": "2026-12-31",
+  "total_input_articles": 5,
   "total_after_filter": 5,
   "themes": [
     {
       "name": "Research & Breakthroughs",
-      "description": "Empirical analyses and comparative evaluations focused on optimizer efficiency, edge SLM compression formats, and knowledge storage formats for AI agents.",
-      "why_it_matters": "Optimizing training protocols, memory bandwidth constraints, and knowledge retrieval formats is foundational for efficient deployment and scaling of both large and edge-scale language models.",
+      "description": "Empirical and architectural investigations regarding continual in-domain pre-training, layer-wise LoRA rank allocation capacities, and LLM national image biases.",
+      "why_it_matters": "Optimizing domain-adaptation strategies and understanding parameter distribution budgets across layers directly impacts efficiency and mitigation of generation biases in production models.",
       "developments": [
-        "[arxiv.org]: arXiv:2612.45397v1 (Optimizer Choice) \u2192 Compares AdamW, Muon, Shampoo, and sampled-Fisher K-FAC on Transformer and Mamba-2 language models based on tuning protocols and token/time budgets.",
-        "[arxiv.org]: arXiv:2612.46551v1 (SLIM-Q) \u2192 Analyzes tied-embedding compression, vocabulary pruning, and asymmetric quantization formats for edge SLMs under mobile hardware constraints.",
-        "[arxiv.org]: arXiv:2612.46034v1 \u2192 Conducts controlled studies on how methylation knowledge storage formats impact the accuracy and efficiency of AI agents querying knowledge graphs."
+        "[arxiv.org]: arXiv:2612.48396v1 (Continual In-Domain Pre-training) \u2192 Hypothesizes that optimal domain-specific NLP task performance requires tailored domain-adaptation techniques over simple fine-tuning.",
+        "[arxiv.org]: arXiv:2612.48685v1 (LoRA Rank Allocation) \u2192 Examines how moving a fixed parameter budget of low-rank adaptation across Transformer layers alters sequential fine-tuning retention.",
+        "[arxiv.org]: arXiv:2612.48565v1 (National Image Bias) \u2192 Analyzes national image bias within LLM-generated news production and its impact on international reputation."
       ],
       "confidence": "high",
-      "trend": "growing"
+      "trend": "stable"
     },
     {
       "name": "AI Business & Strategy",
-      "description": "Financial and structural exposure risks surrounding neocloud infrastructure providers and corporate leadership projections regarding AI economic impacts.",
-      "why_it_matters": "Vulnerabilities in chip financing ecosystems and aggressive economic forecasts by prominent industry figures highlight potential market corrections and systemic employment shifts.",
+      "description": "Market positioning of core hardware vendors heading into 2027 alongside enterprise governance and data usage disclosures involving rival AI systems.",
+      "why_it_matters": "Sustained hardware dependencies and competitive cross-utilization of frontier models highlight ongoing supply chain positioning and data strategy frictions among major players.",
       "developments": [
-        "[theverge.com]: Nvidia \u2192 Faces potential financial turbulence heading into 2027 with heavily backed neocloud partners such as CoreWeave and Crusoe.",
-        "[theverge.com, news18.com]: Alexandr Wang (Meta AI Chief) \u2192 Warned privately that advanced AI could hollow out the economy, concentrate wealth, and outrun human capabilities."
+        "[seekingalpha.com]: Nvidia \u2192 Positioned as the central focus of the AI trade heading into 2027.",
+        "[thehindu.com]: Elon Musk / SpaceX \u2192 Downplayed unauthorized usage of Anthropic's Claude to train the Grok AI assistant."
       ],
       "confidence": "medium",
-      "trend": "emerging"
+      "trend": "growing"
     }
   ],
   "top_insights": [
-    "Hardware-level memory and compute limitations continue to drive rigorous architectural evaluations of optimizers, quantization techniques, and knowledge representation formats for edge and core models.",
-    "Deep financial interdependencies between primary chip manufacturers and venture-backed neoclouds introduce structural fragilities into the broader AI compute supply chain.",
-    "Private commentary from industry leadership underscores an increasing strategic shift toward anticipating macroeconomic labor displacement and extreme wealth concentration."
+    "Fine-tuning protocols and sequential parameter allocation strategies continue to undergo structural refinement to preserve retention and efficiency in specialized domains.",
+    "Hardware market dominance remains heavily concentrated around key silicon providers as the industry positions itself for fiscal year 2027 deployment cycles.",
+    "Cross-model utilization scrutiny highlights ongoing competitive data sourcing practices among frontier AI developers."
   ],
   "signal_vs_noise": {
     "strong_signal": [
-      "arXiv:2612.45397v1 Optimizer comparisons for Transformer and Mamba-2 language models",
-      "arXiv:2612.46551v1 SLIM-Q empirical analysis for edge SLM compression",
-      "arXiv:2612.46034v1 Methylation knowledge storage format impact on AI agent efficiency",
-      "The Verge analysis on Nvidia and neocloud financing risks",
-      "The Verge and News18 reports on Meta AI chief Alexandr Wang's economic warnings"
+      "arXiv:2612.48396v1 Continual in-domain pre-training approaches for Transformers",
+      "arXiv:2612.48685v1 Layer-wise capacity placement for LoRA under sequential fine-tuning",
+      "arXiv:2612.48565v1 National image bias in LLM-generated news"
     ],
     "weak_signal": [
-      "nytimes.com: SpaceX covertly used Anthropic AI to train Grok"
+      "seekingalpha.com: Nvidia as the center of the AI trade going into 2027",
+      "thehindu.com: Elon Musk downplays use of Anthropic's AI to train Grok"
     ]
   },
   "temporal_analysis": {
     "new_signals": [
-      "Neocloud financing and infrastructure stability risks tied to major hardware vendor backing",
-      "Empirical analysis of methylation knowledge storage formats for specialized AI agents",
-      "Edge SLM extreme quantization and tied-embedding compression evaluations"
+      "Layer-wise capacity allocation optimization for LoRA parameters during sequential fine-tuning",
+      "Continual in-domain pre-training methods for specialized domain NLP tasks",
+      "Quantification of national image bias in LLM-generated news content"
     ],
     "decayed_signals": [
-      "Regulation & Risk (unconfirmed)",
-      "AI Infrastructure & Hardware (unconfirmed)"
+      "Research & Breakthroughs (unconfirmed)"
     ]
   },
   "source_articles": [
     {
-      "title": "Optimizer Choice at Fixed Token and Time Budgets in Small Transformer and Mamba-2 Language Models",
-      "url": "https://arxiv.org/abs/2612.45397",
+      "title": "Continual In-Domain Pre-training of Transformers to solve domain-specific NLP Tasks",
+      "url": "https://arxiv.org/abs/2612.48396",
       "source_domain": "arxiv.org"
     },
     {
-      "title": "SLIM-Q: Empirical Analysis of Tied-Embedding Compression, Vocabulary Pruning, and Asymmetric Quantization for Edge SLMs",
-      "url": "https://arxiv.org/abs/2612.46551",
+      "title": "Where Should the LoRA Rank Go? Layer-wise Capacity Placement under Sequential Fine-Tuning",
+      "url": "https://arxiv.org/abs/2612.48685",
       "source_domain": "arxiv.org"
     },
     {
-      "title": "How the storage format of methylation knowledge affects the accuracy and efficiency of AI agents",
-      "url": "https://arxiv.org/abs/2612.46034",
+      "title": "Same Event, Different National Images: National Bias in LLM-Generated News",
+      "url": "https://arxiv.org/abs/2612.48565",
       "source_domain": "arxiv.org"
     },
     {
-      "title": "Nvidia funded an explosion of AI companies \u2014 now it might leave them hanging",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
-      "source_domain": "theverge.com"
+      "title": "Nvidia: The Center Of The AI Trade Going Into 2027",
+      "url": "https://seekingalpha.com/article/4981346-nvidia-the-centre-of-the-ai-trade-going-into-2027",
+      "source_domain": "seekingalpha.com"
     },
     {
-      "title": "Meta\u2019s AI chief called humans \u2018stupid\u2019 and predicted a post-AI society where humans don\u2019t work",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
-      "source_domain": "theverge.com"
-    },
-    {
-      "title": "Meta's AI Chief Warned That Artificial Intelligence Could Hollow Out the Economy, Report Reveals",
-      "url": "https://www.news18.com/tech/metas-ai-chief-warned-that-artificial-intelligence-could-hollow-out-the-economy-report-reveals-10488771.html",
-      "source_domain": "news18.com"
-    },
-    {
-      "title": "SpaceX covertly used Anthropic AI to train Grok",
-      "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
-      "source_domain": "nytimes.com"
+      "title": "Elon Musk downplays use of Anthropic's AI to train Grok",
+      "url": "https://www.thehindu.com/sci-tech/technology/elon-musk-downplays-use-of-anthropics-ai-to-train-grok/article71875153.ece",
+      "source_domain": "thehindu.com"
     }
   ]
 }
